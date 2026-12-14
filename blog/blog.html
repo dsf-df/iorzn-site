@@ -1,0 +1,1733 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <title>从零开始学习</title>
+    <meta name="description" content="从零开始学习：个人博客，记录建站、VPS、eSIM 实测、心得与计划。" />
+    <link rel="canonical" href="https://blog.iorzn.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="从零开始学习" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="从零开始学习 · blog.iorzn.com" />
+    <meta property="og:description" content="个人博客，记录建站、VPS、eSIM 实测、折腾心得与计划。" />
+    <meta property="og:url" content="https://blog.iorzn.com/" />
+    <meta property="og:image" content="https://blog.iorzn.com/blog-assets/og-home.jpg" />
+    <meta property="og:image:secure_url" content="https://blog.iorzn.com/blog-assets/og-home.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="从零开始学习 · blog.iorzn.com 首页" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="从零开始学习 · blog.iorzn.com" />
+    <meta name="twitter:description" content="个人博客，记录建站、VPS、eSIM 实测、折腾心得与计划。" />
+    <meta name="twitter:image" content="https://blog.iorzn.com/blog-assets/og-home.jpg" />
+    <meta name="twitter:image:alt" content="从零开始学习 · blog.iorzn.com 首页" />
+    <link rel="icon" type="image/webp" href="prone-icon.webp">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      :root {
+        --paper: #f5edda;
+        --paper-deep: #eee2c8;
+        --card: #fdf9ee;
+        --card-2: #faf3e0;
+        --ink: #2e2a21;
+        --ink-soft: #57503f;
+        --muted: #8a7d63;
+        --line: #ddd0b2;
+        --line-soft: #e7dcbf;
+        --seal: #a03a24;
+        --seal-deep: #84301e;
+        --seal-wash: #f3ddd2;
+        --gold: #9a7b2d;
+        --green: #4d6b35;
+        --green-wash: #e3e8cf;
+        --gray-wash: #eae3cf;
+        --shadow: 0 1px 2px rgba(84, 66, 32, .08), 0 6px 18px rgba(84, 66, 32, .07);
+        --serif: "LXGW WenKai", "LXGW WenKai Screen", "Songti SC", "STSongti-SC-Regular", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+        --sans: "LXGW WenKai", "LXGW WenKai Screen", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.65;
+        background: linear-gradient(rgba(242,243,245,.75), rgba(242,243,245,.75)), url("bg.jpg") center top / cover no-repeat fixed;
+        background-color: var(--bg);
+        min-height: 100vh;
+      }
+
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 120px; }
+
+      /* ---------- Masthead ---------- */
+      .masthead { padding: 40px 0 0; text-align: left; }
+      .hero { margin-top: 18px; height: 320px; border-radius: 14px; overflow: hidden; position: relative; border: 1px solid var(--line-soft); box-shadow: var(--shadow); }
+      .hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; animation: kenburns 24s ease-in-out infinite alternate; display: block; }
+      @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.12); } }
+      .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(46,38,22,.35)); }
+      .masthead .over { display: flex; align-items: center; gap: 12px; }
+      .seal-mark {
+        flex: none; width: 44px; height: 44px; border-radius: 7px;
+        background: var(--seal); color: #fdf6e3;
+        font-family: var(--serif); font-size: 12px; font-weight: 700; letter-spacing: .02em;
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: inset 0 0 0 2px rgba(253, 246, 227, .35);
+        transform: rotate(-2deg);
+      }
+      .masthead h1 {
+        margin: 0; font-family: var(--serif); font-weight: 700;
+        font-size: 30px; letter-spacing: .04em; line-height: 1.25;
+      }
+      .masthead .sub { margin: 3px 0 0; color: var(--muted); font-size: 14px; letter-spacing: .14em; }
+
+      /* ---------- Nav ---------- */
+      nav.tabs {
+        display: flex; gap: 4px; flex-wrap: wrap;
+        margin: 26px 0 30px; padding-bottom: 10px;
+        border-bottom: 2px solid var(--ink);
+      }
+      nav.tabs button {
+        appearance: none; border: 0; background: transparent; cursor: pointer;
+        font-family: var(--serif); font-size: 18px; font-weight: 600; letter-spacing: .08em;
+        color: var(--ink-soft); padding: 8px 16px; min-height: 44px; border-radius: 6px 6px 0 0;
+        position: relative;
+      }
+      nav.tabs button:hover { color: var(--ink); background: rgba(160, 58, 36, .06); }
+      nav.tabs button[aria-selected="true"] { color: var(--seal); }
+      nav.tabs button[aria-selected="true"]::after {
+        content: ""; position: absolute; left: 14px; right: 14px; bottom: -12px; height: 3px; background: var(--seal);
+      }
+      nav.tabs .count { font-family: var(--sans); font-size: 12px; font-weight: 500; color: var(--muted); margin-left: 4px; letter-spacing: 0; }
+      nav.tabs a.tab-ext { appearance: none; border: 0; background: transparent; cursor: pointer; font-family: var(--serif); font-size: 18px; font-weight: 600; letter-spacing: .08em; color: var(--ink-soft); padding: 8px 16px; min-height: 44px; border-radius: 6px 6px 0 0; position: relative; text-decoration: none; display: inline-flex; align-items: center; }
+      nav.tabs a.tab-ext:hover { color: var(--ink); background: rgba(160, 58, 36, .06); }
+      .topbar nav.tabs a.tab-ext { font-size: 15.5px; padding: 0 13px; border-radius: 0; min-height: 0; display: flex; align-items: center; flex: none; }
+
+      /* ---------- Generic ---------- */
+      h2.sec-title {
+        font-family: var(--serif); font-size: 22px; font-weight: 700; letter-spacing: .05em;
+        margin: 34px 0 14px; display: flex; align-items: baseline; gap: 10px;
+      }
+      h2.sec-title .more { margin-left: auto; font-family: var(--sans); font-size: 14px; font-weight: 500; }
+      h2.sec-title.small { font-size: 16px; margin: 26px 0 10px; }
+      h2.sec-title:first-child { margin-top: 6px; }
+      a.more, button.linklike {
+        color: var(--seal); background: none; border: 0; cursor: pointer; text-decoration: none;
+        padding: 6px 4px; min-height: 36px; font-size: 14px;
+      }
+      a.more:hover, button.linklike:hover { text-decoration: underline; }
+
+      .btn {
+        appearance: none; cursor: pointer; border-radius: 8px; min-height: 40px;
+        padding: 8px 18px; font-size: 15px; font-family: var(--sans);
+        border: 1px solid var(--line); background: var(--card); color: var(--ink);
+      }
+      .btn:hover { border-color: var(--muted); }
+      .btn.primary { background: var(--seal); border-color: var(--seal); color: #fdf6e3; font-weight: 600; }
+      .btn.primary:hover { background: var(--seal-deep); border-color: var(--seal-deep); }
+      .btn.danger { color: var(--seal); border-color: var(--seal-wash); background: #fdf3ec; }
+      .btn.small { min-height: 36px; padding: 5px 12px; font-size: 14px; border-radius: 7px; }
+      .btn.ghost { background: transparent; }
+
+      .empty {
+        border: 1.5px dashed var(--line); border-radius: 10px; background: rgba(253, 249, 238, .55);
+        padding: 34px 22px; text-align: center; color: var(--muted);
+      }
+      .empty .big { font-family: var(--serif); font-size: 18px; color: var(--ink-soft); margin: 0 0 6px; }
+      .empty p { margin: 0 0 14px; font-size: 14px; }
+      .empty p:last-child { margin-bottom: 0; }
+
+      /* ---------- Home ---------- */
+      .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 4px; }
+      .stat {
+        background: rgba(255, 253, 245, .72); border: 1px solid var(--line-soft); backdrop-filter: blur(6px); border-radius: 10px;
+        padding: 16px 14px 12px; box-shadow: var(--shadow);
+        cursor: pointer; text-align: left; font: inherit; color: inherit; width: 100%;
+      }
+      .stat:hover { border-color: var(--gold); transform: translateY(-1px); }
+      .stat .num { font-family: var(--serif); font-size: 30px; font-weight: 700; line-height: 1.1; }
+      .stat .lab { color: var(--muted); font-size: 13px; margin-top: 4px; letter-spacing: .06em; }
+
+      .home-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; }
+
+      .mini-list { list-style: none; margin: 0; padding: 0; }
+      .mini-list li { border-bottom: 1px solid var(--line-soft); }
+      .mini-list li:last-child { border-bottom: 0; }
+      .mini-list button.row {
+        appearance: none; background: none; border: 0; cursor: pointer; width: 100%;
+        display: flex; align-items: baseline; gap: 10px; text-align: left;
+        padding: 11px 2px; min-height: 44px; color: var(--ink);
+      }
+      .mini-list .t { font-family: var(--serif); font-size: 16.5px; font-weight: 600; flex: 1; min-width: 0;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .mini-list .d { color: var(--muted); font-size: 13px; flex: none; }
+      .mini-list button.row:hover .t { color: var(--seal); }
+      .home-empty { color: var(--muted); font-size: 14px; padding: 10px 2px 16px; margin: 0; }
+
+      .data-box {
+        margin-top: 40px; border: 1px solid var(--line-soft); border-radius: 10px;
+        background: rgba(255, 253, 245, .72); backdrop-filter: blur(6px); padding: 18px 20px;
+        display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center;
+      }
+      .data-box .dt { font-family: var(--serif); font-weight: 700; font-size: 16px; margin-right: auto; }
+      .data-box .dn { width: 100%; color: var(--muted); font-size: 13px; margin: 0; }
+
+      /* ---------- Toolbar / list ---------- */
+      .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
+      .search-box { flex: 1 1 220px; position: relative; }
+      .search-box input {
+        width: 100%; height: 42px; border: 1px solid var(--line); border-radius: 8px;
+        background: var(--card); padding: 8px 12px 8px 36px; font-size: 15px; color: var(--ink);
+        font-family: var(--sans);
+      }
+      .search-box svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+      input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible {
+        outline: 2px solid var(--seal); outline-offset: 1px;
+      }
+      .tagrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+      .tagrow:empty { display: none; }
+      .chip {
+        appearance: none; cursor: pointer; border: 1px solid var(--line); background: var(--card);
+        color: var(--ink-soft); border-radius: 999px; padding: 5px 13px; font-size: 13.5px; min-height: 36px;
+      }
+      .chip:hover { border-color: var(--muted); }
+      .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+      .chip.status-todo[aria-pressed="true"] { background: #6d6250; border-color: #6d6250; }
+      .chip.status-doing[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); }
+      .chip.status-done[aria-pressed="true"] { background: var(--green); border-color: var(--green); }
+
+      .card {
+        background: rgba(255, 253, 245, .72); border: 1px solid var(--line-soft); backdrop-filter: blur(6px); border-radius: 10px;
+        box-shadow: var(--shadow); padding: 20px 22px 14px; margin-top: 14px;
+      }
+      .card .ttl { display: flex; align-items: flex-start; gap: 10px; }
+      .card h3 {
+        margin: 0; font-family: var(--serif); font-size: 20px; font-weight: 700; line-height: 1.4;
+        flex: 1; min-width: 0;
+      }
+      .card h3 button {
+        appearance: none; background: none; border: 0; padding: 0; cursor: pointer; text-align: left;
+        font: inherit; color: inherit; min-height: 0;
+      }
+      .card h3 button:hover { color: var(--seal); }
+      .pin-badge {
+        flex: none; font-size: 12px; color: var(--seal); border: 1px solid var(--seal);
+        border-radius: 4px; padding: 1px 6px; margin-top: 5px; letter-spacing: .1em; font-weight: 600;
+      }
+      .meta { color: var(--muted); font-size: 13px; margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+      .tags { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+      .tag {
+        font-size: 12.5px; color: var(--gold); background: #f6ecd2; border-radius: 4px; padding: 0 7px; line-height: 1.7;
+      }
+      .excerpt { color: var(--ink-soft); margin: 10px 0 4px; font-size: 15px; font-weight: 500;
+        display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+      .card-actions { display: flex; flex-wrap: wrap; gap: 2px 4px; margin-top: 8px; border-top: 1px solid var(--line-soft); padding-top: 6px; }
+      .card-actions button {
+        appearance: none; background: none; border: 0; cursor: pointer; color: var(--ink-soft);
+        font-size: 14px; padding: 6px 10px; min-height: 38px; border-radius: 6px; font-family: var(--sans);
+      }
+      .card-actions button:hover { background: rgba(160, 58, 36, .07); color: var(--seal); }
+      .card-actions button.del:hover { background: #f9e8e0; color: var(--seal-deep); }
+      .card-actions .sp { flex: 1; }
+      .no-result { color: var(--muted); text-align: center; padding: 30px 10px; font-size: 15px; }
+
+      /* ---------- Plans ---------- */
+      .status-badge { flex: none; font-size: 12.5px; font-weight: 600; border-radius: 999px; padding: 2px 11px; margin-top: 5px; letter-spacing: .05em; }
+      .status-badge.todo { background: var(--gray-wash); color: #6d6250; }
+      .status-badge.doing { background: #f3e5bd; color: #7c6114; }
+      .status-badge.done { background: var(--green-wash); color: var(--green); }
+      .progress-line { display: flex; align-items: center; gap: 12px; margin: 14px 0 2px; }
+      .progress-track { flex: 1; height: 9px; border-radius: 99px; background: var(--paper-deep); overflow: hidden; }
+      .progress-fill { height: 100%; border-radius: 99px; background: var(--gold); transition: width .3s ease; }
+      .progress-fill.done { background: var(--green); }
+      .progress-pct { font-family: var(--serif); font-weight: 700; font-size: 16px; min-width: 44px; text-align: right; }
+      .due.overdue { color: var(--seal); font-weight: 600; }
+      .plan-desc { color: var(--ink-soft); font-size: 15px; margin: 8px 0 0; white-space: pre-wrap; }
+
+      /* ---------- Reader ---------- */
+      .reader { max-width: 720px; margin: 0 auto; }
+      .reader h2 { font-family: var(--serif); font-size: 30px; line-height: 1.35; margin: 14px 0 10px; font-weight: 700; }
+      .reader .body { font-family: var(--serif); font-size: 17.5px; font-weight: 500; line-height: 1.95; color: #38332a; margin-top: 22px; }
+      .reader .body p { margin: 0 0 1.1em; }
+      .reader-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line); }
+
+      /* ---------- Forms ---------- */
+      .form-card { background: rgba(255, 253, 245, .72); border: 1px solid var(--line-soft); backdrop-filter: blur(6px); border-radius: 10px; box-shadow: var(--shadow); padding: 24px 22px; }
+      .field { margin-bottom: 18px; }
+      .field label { display: block; font-family: var(--serif); font-weight: 700; font-size: 15.5px; margin-bottom: 7px; letter-spacing: .04em; }
+      .field .hint { font-family: var(--sans); font-weight: 400; color: var(--muted); font-size: 13px; margin-left: 6px; }
+      .field input[type="text"], .field input[type="date"], .field select, .field textarea {
+        width: 100%; border: 1px solid var(--line); border-radius: 8px; background: #fffdf6;
+        padding: 10px 12px; font-size: 15.5px; color: var(--ink); font-family: var(--sans);
+      }
+      .field textarea { line-height: 1.7; resize: vertical; }
+      .field textarea.body-input { font-family: var(--serif); font-size: 16.5px; line-height: 1.85; min-height: 300px; }
+      .field input.title-input { font-family: var(--serif); font-size: 19px; font-weight: 700; }
+      .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .switch-row { display: flex; align-items: center; gap: 12px; }
+      .switch {
+        appearance: none; cursor: pointer; width: 52px; height: 30px; min-height: 30px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--paper-deep); position: relative; flex: none; padding: 0;
+      }
+      .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--card); box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: left .18s ease; }
+      .switch[aria-checked="true"] { background: var(--seal); border-color: var(--seal); }
+      .switch[aria-checked="true"]::after { left: 25px; }
+      .range-row { display: flex; align-items: center; gap: 14px; }
+      .range-row input[type="range"] { flex: 1; accent-color: var(--gold); height: 36px; }
+      .range-row .pct-input { width: 84px; flex: none; }
+      .form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+      .form-error { color: var(--seal); font-size: 14px; margin: 0 0 12px; display: none; }
+      .form-error.show { display: block; }
+
+      /* ---------- Modal & toast ---------- */
+      .modal-backdrop {
+        position: fixed; inset: 0; background: rgba(46, 38, 22, .45);
+        display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50;
+      }
+      .modal-backdrop.open { display: flex; }
+      .modal { background: var(--card); border-radius: 12px; max-width: 420px; width: 100%; padding: 24px 22px; box-shadow: 0 12px 40px rgba(40, 30, 10, .3); }
+      .modal h3 { font-family: var(--serif); margin: 0 0 8px; font-size: 19px; }
+      .modal p { margin: 0 0 18px; color: var(--ink-soft); font-size: 15px; }
+      .modal .row { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+      .toast {
+        position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(16px);
+        background: var(--ink); color: var(--paper); padding: 10px 20px; border-radius: 8px;
+        font-size: 14.5px; opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease; z-index: 60;
+        max-width: calc(100vw - 40px); text-align: center;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+      footer.colophon { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line-soft); color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+      footer.colophon .r { margin-left: auto; }
+
+      .view { display: none; }
+      .view.active { display: block; }
+
+      @media (max-width: 640px) {
+        .wrap { padding: 0 15px 150px; }
+        .masthead h1 { font-size: 24px; }
+        .hero { height: 220px; }
+        nav.tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+        nav.tabs::-webkit-scrollbar { display: none; }
+        nav.tabs button { flex: none; }
+        .gb-form .row2 { flex-direction: column; }
+        .gb-form input { flex: none; width: 100%; }
+        .gb-emoji { gap: 4px; }
+        .gb-emoji button { padding: 4px 6px; font-size: 18px; }
+        .masthead { padding-top: 28px; }
+        .masthead h1 { font-size: 25px; }
+        .stats { grid-template-columns: repeat(2, 1fr); }
+        .home-cols { grid-template-columns: 1fr; }
+        .form-row { grid-template-columns: 1fr; }
+        .card { padding: 17px 16px 10px; }
+        .reader h2 { font-size: 25px; }
+        nav.tabs button { padding: 8px 11px; font-size: 16.5px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .progress-fill, .toast, .switch::after { transition: none; }
+      }
+
+      #loader { position: fixed; inset: 0; z-index: 999; background: #f8f2e1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; transition: opacity .5s; }
+      #loader.done { opacity: 0; pointer-events: none; }
+      #loader img { width: 96px; height: 96px; border-radius: 16px; animation: cute-bounce 1s ease-in-out infinite; box-shadow: 0 8px 20px rgba(0,0,0,.15); }
+      @keyframes cute-bounce { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-14px) rotate(3deg); } }
+      #loader p { font-family: var(--serif); color: #8a7a5a; font-size: 15px; letter-spacing: .1em; }
+      #loader .dots::after { content: ""; animation: dots 1.2s steps(4) infinite; }
+      @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+
+      .music { position: fixed; bottom: 16px; right: 16px; top: auto; z-index: 1000; width: 440px; max-width: calc(100vw - 32px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35); border-radius: 12px; padding: 8px 12px; box-shadow: 0 4px 16px rgba(0,0,0,.12); backdrop-filter: blur(8px); }
+      @media (max-width: 520px) { .music { left: 8px; right: 8px; bottom: 8px; width: auto; max-width: none; padding: 6px 8px; gap: 6px 8px; flex-wrap: nowrap; } .music .song { flex: 1 1 0; min-width: 0; overflow: hidden; } .music .song b { font-size: 13px; overflow: hidden; text-overflow: ellipsis; } .music .song span { display: block; overflow: hidden; text-overflow: ellipsis; } .music #vol-slider, .music #mute-btn { display: none; } .music #time { display: none; } }
+      .music img, .music .song { cursor: grab; } .music img { width: 44px; height: 44px; flex-shrink: 0; border-radius: 8px; }
+      .music .song { flex: 1; min-width: 0; } .music .song b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .music .song span { white-space: nowrap; }
+      .music .song b { display: block; font-size: 14px; }
+      .music .song span { font-size: 12px; color: #8a7a5a; }
+      .music audio { display: none; }
+      .music .pbtn { flex-shrink: 0; border: 0; background: rgba(255,255,255,.5); border-radius: 50%; width: 32px; height: 32px; font-size: 14px; cursor: pointer; }
+      .music a.pbtn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: inherit; }
+      .music #time { flex-shrink: 0; font-size: 12px; color: #8a7a5a; white-space: nowrap; }
+      .music #vol-slider { width: 70px; flex-shrink: 0; accent-color: #d43d2a; cursor: pointer; }
+
+      /* 留言板 */
+      .gb-form { display: grid; gap: 10px; background: rgba(255,253,245,.72); border: 1px solid var(--line-soft); border-radius: 12px; padding: 14px; margin-bottom: 16px; backdrop-filter: blur(6px); }
+      .gb-form .row2 { display: flex; gap: 10px; flex-wrap: wrap; }
+      .gb-form { box-sizing: border-box; min-width: 0; width: 100%; }
+      .gb-form > * { min-width: 0; }
+      .gb-form input, .gb-form textarea { border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; font: inherit; background: rgba(255,255,255,.85); box-sizing: border-box; }
+      .gb-form input { flex: 1 1 140px; min-width: 0; }
+      .gb-form textarea { width: 100%; min-height: 72px; resize: vertical; box-sizing: border-box; }
+      .gb-emoji { display: flex; gap: 6px; flex-wrap: wrap; }
+      .gb-emoji button { font-size: 20px; background: rgba(255,255,255,.7); border: 1px solid var(--line-soft); border-radius: 8px; padding: 4px 8px; cursor: pointer; }
+      .gb-emoji button.sel { border-color: var(--seal); background: #fdf3ec; }
+      .gb-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+      .comment { background: rgba(255,253,245,.72); border: 1px solid var(--line-soft); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; backdrop-filter: blur(6px); }
+      .comment .c-head { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+      .comment .c-name { font-weight: 700; } .comment .c-emoji { font-size: 18px; }
+      .comment .c-date { color: var(--muted); font-size: 12px; }
+      .comment .c-text { margin: 6px 0 8px; white-space: pre-wrap; word-break: break-word; }
+      .comment .c-video iframe { width: 100%; max-width: 560px; aspect-ratio: 16/9; border: 0; border-radius: 8px; }
+      .reactions { display: flex; gap: 6px; flex-wrap: wrap; }
+      .reactions button { background: rgba(255,255,255,.7); border: 1px solid var(--line-soft); border-radius: 20px; padding: 3px 10px; cursor: pointer; font: inherit; font-size: 13px; }
+      .reactions button.on { border-color: var(--seal); background: #fdf3ec; }
+      .reactions .like { font-weight: 700; }
+      .tip-modal { position: fixed; inset: 0; z-index: 2000; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.4); }
+      .tip-modal.open { display: flex; }
+      .tip-box { background: #fdf6e3; border-radius: 14px; padding: 20px; max-width: 340px; margin: 16px; text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,.25); }
+      .tip-box p { color: var(--muted); font-size: 14px; }
+
+      /* ============ Teyir 风格重排版（2026-11-16）：浅灰底 + 白卡片 + 红色点缀 ============ */
+      :root {
+        --bg: #f2f3f5;
+        --paper: #f2f3f5;
+        --paper-deep: #e8eaed;
+        --card: rgba(247,248,246,.72);
+        --card-2: rgba(247,248,246,.72);
+        --ink: #1f2329;
+        --ink-soft: #4b5563;
+        --muted: #8a94a3;
+        --line: #e5e7eb;
+        --line-soft: #eef0f3;
+        --accent: #e5484d;
+        --accent-deep: #c92a2e;
+        --seal: #e5484d;
+        --seal-deep: #c92a2e;
+        --seal-wash: #fdecec;
+        --gold: #9a7b2d;
+        --green: #2e7d32;
+        --green-wash: #e6f4ea;
+        --gray-wash: #f0f1f3;
+        --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 4px 14px rgba(16, 24, 40, .05);
+      }
+      .wrap { max-width: 1180px; }
+
+      /* 顶栏 */
+      .topbar { position: sticky; top: 0; z-index: 900; background: rgba(247,248,246,.96); border-bottom: 1px solid var(--line); backdrop-filter: blur(8px); }
+      .topbar-inner { max-width: 1180px; margin: 0 auto; padding: 0 20px; height: 60px; display: flex; align-items: center; gap: 18px; }
+      .brand { appearance: none; background: none; border: 0; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 0; flex: none; min-height: 0; }
+      .brand img { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; background: #d43d2a; }
+      .brand span { font-family: var(--serif); font-weight: 700; font-size: 19px; letter-spacing: .03em; color: var(--ink); white-space: nowrap; }
+      .topbar nav.tabs { margin: 0; padding: 0; border-bottom: 0; align-self: stretch; display: flex; gap: 2px; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+      .topbar nav.tabs::-webkit-scrollbar { display: none; }
+      .topbar nav.tabs button { font-size: 15.5px; padding: 0 13px; border-radius: 0; min-height: 0; display: flex; align-items: center; flex: none; }
+      .topbar nav.tabs button[aria-selected="true"] { color: var(--accent); }
+      .topbar nav.tabs button[aria-selected="true"]::after { left: 10px; right: 10px; bottom: 0; height: 3px; background: var(--accent); }
+      .top-search { position: relative; flex: 0 1 220px; min-width: 0; }
+      .top-search svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+      .top-search input { width: 100%; height: 36px; border: 1px solid var(--line); border-radius: 8px; background: #f7f8fa; padding: 6px 10px 6px 32px; font-size: 14px; color: var(--ink); font-family: var(--sans); }
+      .theme-btn { appearance: none; background: transparent; border: 1px solid var(--line); border-radius: 8px; width: 38px; height: 38px; min-height: 38px; font-size: 17px; cursor: pointer; flex: none; padding: 0; }
+      .theme-btn:hover { border-color: var(--muted); }
+      .top-login { flex: none; }
+
+      /* 两栏布局 + 侧边栏 */
+      .layout { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 28px; align-items: start; padding-top: 24px; }
+      .sidebar { position: sticky; top: 84px; display: grid; gap: 16px; min-width: 0; }
+      .side-card { background: var(--card); border: 1px solid var(--line-soft); border-radius: 12px; box-shadow: var(--shadow); padding: 20px; backdrop-filter: blur(6px); }
+      .side-profile { text-align: center; }
+      .side-avatar { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; background: #d43d2a; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+      .side-name { font-family: var(--serif); font-weight: 700; font-size: 19px; margin-top: 12px; }
+      .side-desc { color: var(--muted); font-size: 13.5px; margin: 6px 0 0; line-height: 1.6; }
+      .side-title { font-family: var(--serif); font-size: 16px; font-weight: 700; margin: 0 0 12px; border-left: 3px solid var(--accent); padding-left: 9px; }
+      .side-cat { appearance: none; background: none; border: 0; cursor: pointer; width: 100%; display: flex; align-items: center; gap: 8px; text-align: left; padding: 9px 2px; font-size: 15px; color: var(--ink); border-bottom: 1px solid var(--line-soft); min-height: 40px; font-family: var(--sans); }
+      .side-cat:last-child { border-bottom: 0; }
+      .side-cat:hover { color: var(--accent); }
+      .side-cat .cnt { margin-left: auto; flex: none; font-size: 12px; font-weight: 600; color: var(--accent); background: var(--seal-wash); border-radius: 999px; padding: 1px 8px; }
+      .side-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+      .side-tag { appearance: none; cursor: pointer; border: 1px solid var(--line); background: #f7f8fa; color: var(--ink-soft); border-radius: 999px; padding: 4px 12px; font-size: 13px; min-height: 32px; }
+      .side-tag:hover { border-color: var(--accent); color: var(--accent); }
+      .side-empty { color: var(--muted); font-size: 13.5px; margin: 0; }
+      .main { min-width: 0; }
+
+      /* 卡片：白卡 + 左侧红条 + 右侧箭头 */
+      .card, .form-card, .gb-form, .comment, .data-box { background: var(--card); backdrop-filter: blur(6px); border-color: var(--line-soft); }
+      .card { border-left: 3px solid var(--accent); }
+      .card .ttl { align-items: center; }
+      .card-arrow { flex: none; color: var(--accent); font-size: 26px; line-height: 1; font-weight: 400; margin-left: 4px; }
+      .card.compact .card-actions { display: none; }
+      .card.has-cover { display: flex; gap: 18px; align-items: flex-start; }
+      .card-main { flex: 1; min-width: 0; }
+      .card-cover { flex: none; width: 190px; height: 128px; object-fit: cover; border-radius: 8px; margin-top: 4px; }
+      .card-cover-ph { display: flex; align-items: center; justify-content: center; color: #fff; font-family: var(--serif); font-size: 24px; font-weight: 700; text-align: center; padding: 10px; box-sizing: border-box; line-height: 1.35; }
+      @media (max-width: 640px) {
+        .card.has-cover { gap: 12px; }
+        .card-cover { width: 104px; height: 84px; }
+        .card-cover-ph { font-size: 16px; }
+      }
+      .excerpt { -webkit-line-clamp: 2; }
+      h2.sec-title { border-left: 3px solid var(--accent); padding-left: 10px; }
+      .tag { background: var(--seal-wash); color: var(--accent-deep); }
+      .tip-box { background: var(--card); }
+
+      /* 首页统计 */
+      .stat { background: var(--card); backdrop-filter: blur(6px); border-color: var(--line-soft); }
+      .stat .num { color: var(--accent); }
+      .stat:hover { border-color: var(--accent); }
+
+      /* 表单与输入 */
+      .field input[type="text"], .field input[type="date"], .field select, .field textarea { background: #fff; }
+      .search-box input { background: var(--card); }
+      .gb-form input, .gb-form textarea { background: #fff; }
+      .empty { background: var(--card); border-color: var(--line); }
+      .btn.primary { background: var(--accent); border-color: var(--accent); }
+      .btn.primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+      .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }
+      .switch[aria-checked="true"] { background: var(--accent); border-color: var(--accent); }
+      .range-row input[type="range"] { accent-color: var(--accent); }
+
+      /* 音乐条改成白卡 */
+      .music { background: rgba(247,248,246,.92); border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(16,24,40,.12); }
+      .music .song span { color: var(--muted); }
+      .music #time { color: var(--muted); }
+      .music .pbtn { background: #f0f1f3; }
+      #loader { background: var(--bg); }
+      #loader p { color: var(--muted); }
+
+      /* 深色模式 */
+      html[data-theme="dark"] {
+        --bg: #17191d; --paper: #17191d; --paper-deep: #23262c; --card: #1f2227; --card-2: #1f2227;
+        --ink: #e8eaed; --ink-soft: #c3c9d1; --muted: #9aa3af; --line: #2e3238; --line-soft: #26292f;
+        --seal-wash: #3a2320; --gray-wash: #26292f; --green-wash: #223626;
+        --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.3);
+      }
+      html[data-theme="dark"] .topbar { background: rgba(31,34,39,.96); }
+      html[data-theme="dark"] .top-search input, html[data-theme="dark"] .side-tag { background: #26292f; }
+      html[data-theme="dark"] .search-box input, html[data-theme="dark"] .field input[type="text"], html[data-theme="dark"] .field input[type="date"], html[data-theme="dark"] .field select, html[data-theme="dark"] .field textarea, html[data-theme="dark"] .gb-form input, html[data-theme="dark"] .gb-form textarea { background: #26292f; color: var(--ink); }
+      html[data-theme="dark"] .music { background: rgba(31,34,39,.95); }
+      html[data-theme="dark"] .music .pbtn { background: #2e3238; color: var(--ink); }
+      html[data-theme="dark"] .modal { background: var(--card); }
+      html[data-theme="dark"] .tip-box { background: var(--card); }
+      html[data-theme="dark"] .toast { background: #e8eaed; color: #17191d; }
+      html[data-theme="dark"] .tag { background: #3a3222; }
+      html[data-theme="dark"] .status-badge.todo { background: #2e3238; color: #c3c9d1; }
+      html[data-theme="dark"] .status-badge.doing { background: #3a3222; color: #e8c96a; }
+      html[data-theme="dark"] body { background: var(--bg); background-image: none; }
+
+      @media (max-width: 960px) {
+        .layout { grid-template-columns: 1fr; }
+        .sidebar { display: none; }
+      }
+      @media (max-width: 640px) {
+        .topbar-inner { gap: 10px; padding: 0 12px; }
+        .brand span { display: none; }
+        .top-search { display: none; }
+        .layout { padding-top: 16px; }
+      }
+      /* 访客 / 普通用户看不到任何新增、编辑、删除控件；仅管理员登录后显示 */
+      html:not(.is-admin) [data-new], html:not(.is-admin) #btn-new-plan, html:not(.is-admin) #empty-new-plan,
+      html:not(.is-admin) [data-plan-edit], html:not(.is-admin) [data-plan-del], html:not(.is-admin) [data-plan-done], html:not(.is-admin) [data-plan-reopen],
+      html:not(.is-admin) #reader-edit, html:not(.is-admin) #reader-delete, html:not(.is-admin) #reader-pin, html:not(.is-admin) [data-gb-del],
+      html:not(.is-admin) #data-box { display: none !important; }
+    </style>
+      <link rel="stylesheet" href="/blog-assets/blog-enhance.css?v=20261213q2">
+  </head>
+  <body>
+    <script>try{if(sessionStorage.getItem("iorzn-admin-token"))document.documentElement.classList.add("is-admin")}catch(e){}</script>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button class="brand" data-goto="home" type="button"><img src="prone-icon.webp" alt=""><span>从零开始学习</span></button>
+        <nav class="tabs" role="tablist" aria-label="栏目">
+          <button role="tab" data-nav="home" aria-selected="true">首页</button>
+          <button role="tab" data-nav="blog" aria-selected="false">博客<span class="count" id="count-blog"></span></button>
+          <button role="tab" data-nav="notes" aria-selected="false">心得<span class="count" id="count-notes"></span></button>
+          <button role="tab" data-nav="plans" aria-selected="false">计划<span class="count" id="count-plans"></span></button>
+          <button role="tab" data-nav="guestbook" aria-selected="false">留言<span class="count" id="count-gb"></span></button>
+          <a class="tab-ext" href="https://iorzn.com/shop/">商店</a>
+          <a class="tab-ext" href="https://iorzn.com">导航</a>
+        </nav>
+        <div class="music nav-music" id="nav-music"><button type="button" class="song nm-song" id="nm-song" title="No Footsteps to Follow" aria-label="点击播放 / 暂停" aria-pressed="false" aria-haspopup="true"><span class="nm-ico" aria-hidden="true"><svg class="nm-spk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3.5a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h3L11 19z" fill="currentColor" fill-opacity=".18"/><path class="wv wv1" d="M15.2 8.8a4.5 4.5 0 0 1 0 6.4"/><path class="wv wv2" d="M18.2 6a8.5 8.5 0 0 1 0 12"/><path class="mx" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></span><b>No Footsteps to Follow</b></button><div class="nm-pop" id="nm-pop" role="group" aria-label="音乐控制"><div class="nm-pop-in"><div class="nm-head"><button type="button" class="nm-pp" id="nm-pp" aria-label="播放 / 暂停" title="播放 / 暂停"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8a.8.8 0 0 0 1.22.68l10-6.4a.8.8 0 0 0 0-1.36l-10-6.4A.8.8 0 0 0 8 5.6z"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.8" height="14" rx="1.3"/><rect x="13.7" y="5" width="3.8" height="14" rx="1.3"/></svg></button><div class="nm-meta"><div class="nm-full" id="nm-full">No Footsteps to Follow</div><div class="nm-status" id="nm-status"><span class="nm-dot"></span><span id="nm-status-t">已暂停</span></div></div></div><div class="nm-vol"><button class="pbtn" id="mute-btn" type="button" title="静音 / 取消静音" aria-label="静音 / 取消静音"><svg class="nm-spk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3.5a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h3L11 19z" fill="currentColor" fill-opacity=".18"/><path class="wv wv1" d="M15.2 8.8a4.5 4.5 0 0 1 0 6.4"/><path class="wv wv2" d="M18.2 6a8.5 8.5 0 0 1 0 12"/><path class="mx" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button><input type="range" id="vol-slider" min="0" max="100" value="30" title="音量" aria-label="音量"><span class="nm-pct" id="nm-pct">30%</span></div></div></div><audio id="bgm" loop preload="auto" src="galen-no-footsteps.mp3"></audio></div>
+        <div class="top-search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+          <input type="search" id="top-search" placeholder="搜索博客…" aria-label="搜索博客">
+        </div>
+        <button class="theme-btn" id="theme-toggle" type="button" title="切换深色 / 浅色">🌙</button>
+        <button class="btn small primary top-login" id="btn-top-login" type="button">登录</button>
+      </div>
+    </header>
+    <div id="loader"><img src="prone-icon.webp" alt=""><p>从零开始学习<span class="dots"></span></p></div>
+    <div class="wrap">
+      <div class="layout">
+        <aside class="sidebar">
+          <div class="side-card side-profile">
+            <img class="side-avatar" src="prone-icon.webp" alt="">
+            <div class="side-name">从零开始学习</div>
+            <p class="side-desc">记录建站、VPS、eSIM 实测、心得与计划。</p>
+          </div>
+          <div class="side-card">
+            <h3 class="side-title">分类</h3>
+            <div id="side-cats"></div>
+          </div>
+          <div class="side-card">
+            <h3 class="side-title">标签</h3>
+            <div id="side-tags"></div>
+          </div>
+        </aside>
+        <main class="main">
+
+
+      <!-- 首页 -->
+      <section class="view active" id="view-home">
+        <div class="stats" id="home-stats"></div>
+
+        <h2 class="sec-title">最近博客 <button class="linklike more" data-goto="blog">全部博客 →</button></h2>
+        <div id="home-blog"></div>
+
+        <div class="home-cols">
+          <div>
+            <h2 class="sec-title small">最近心得 <button class="linklike more" data-goto="notes">全部心得 →</button></h2>
+            <div id="home-notes"></div>
+          </div>
+          <div>
+            <h2 class="sec-title small">进行中的计划 <button class="linklike more" data-goto="plans">全部计划 →</button></h2>
+            <div id="home-plans"></div>
+          </div>
+        </div>
+
+        <h2 class="sec-title">最新留言 <button class="linklike more" data-goto="guestbook">全部留言 →</button></h2>
+        <form class="gb-form" id="gb-form">
+          <div class="row2">
+            <input type="text" id="gb-name" placeholder="你的名字呀～（不填就是神秘访客哦）" maxlength="40" />
+          </div>
+          <textarea id="gb-text" placeholder="来都来啦，留句话再走嘛～ (｡･ω･｡)" maxlength="2000"></textarea>
+          <div class="gb-emoji" id="gb-emoji">
+            <span style="align-self:center;color:var(--muted);font-size:13px">点个表情就能留言（无需登录）：</span>
+            <button type="button" data-emoji="👍">👍</button>
+            <button type="button" data-emoji="❤️">❤️</button>
+            <button type="button" data-emoji="😂">😂</button>
+            <button type="button" data-emoji="🔥">🔥</button>
+            <button type="button" data-emoji="😮">😮</button>
+            <button type="button" data-emoji="👏">👏</button>
+          </div>
+          <div class="gb-actions">
+            <button class="btn primary" type="submit">发表留言</button>
+            <button class="btn" type="button" id="btn-tip">☕ 打赏支持</button>
+            <span style="color:var(--muted);font-size:13px">留句话暖暖场吧～ 喜欢这里的话，也可以请站长喝杯奶茶 ♡</span>
+          </div>
+        </form>
+        <div id="home-gb"></div>
+
+        <div class="data-box" id="admin-login" style="display:none">
+          <span class="dt">管理员登录</span>
+          <input type="password" id="admin-pw" placeholder="输入管理员密码" autocomplete="current-password" style="flex:1 1 200px;padding:8px 10px;border:1px solid var(--line-soft);border-radius:6px;background:rgba(255,255,255,.75);font-size:14px" />
+          <button class="btn small primary" id="btn-admin-login" type="button">登录</button>
+          <p class="dn" id="admin-err" style="display:none;color:#c0392b">密码错了，再试一次。</p>
+        </div>
+
+        <div class="data-box" id="data-box" style="display:none">
+          <span class="dt">数据备份</span>
+          <button class="btn small" id="btn-export">导出备份（JSON）</button>
+          <button class="btn small" id="btn-import">导入备份</button>
+          <input type="file" id="import-file" accept="application/json,.json" hidden />
+          <p class="dn">文章、心得和计划现在保存在服务器上，所有访客都能看到；这台设备里也留了一份本地缓存。换浏览器或重装前，先导出一份备份文件留着。</p>
+        </div>
+
+        <div class="data-box" id="visitor-stats" style="display:none">
+          <span class="dt">访客记录</span>
+          <div id="visitor-stats-body" style="width:100%"></div>
+        </div>
+      </section>
+
+      <!-- 博客 / 心得列表（共用结构，各渲染一份） -->
+      <section class="view" id="view-blog">
+        <div class="toolbar">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+            <input type="search" id="search-blog" placeholder="搜索标题、正文或标签…" aria-label="搜索博客" />
+          </div>
+          <button class="btn primary" data-new="blog">＋ 写博客</button>
+        </div>
+        <div class="tagrow" id="tags-blog"></div>
+        <div id="list-blog"></div>
+      </section>
+
+      <section class="view" id="view-notes">
+        <div class="toolbar">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+            <input type="search" id="search-notes" placeholder="搜索标题、正文或标签…" aria-label="搜索心得" />
+          </div>
+          <button class="btn primary" data-new="notes">＋ 写心得</button>
+        </div>
+        <div class="tagrow" id="tags-notes"></div>
+        <div id="list-notes"></div>
+      </section>
+
+      <!-- 计划 -->
+      <section class="view" id="view-plans">
+        <div class="toolbar">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+            <input type="search" id="search-plans" placeholder="搜索计划…" aria-label="搜索计划" />
+          </div>
+          <button class="btn primary" id="btn-new-plan">＋ 新建计划</button>
+        </div>
+        <div class="tagrow" id="status-filter">
+          <button class="chip" data-status="" aria-pressed="true">全部</button>
+          <button class="chip status-todo" data-status="todo" aria-pressed="false">待开始</button>
+          <button class="chip status-doing" data-status="doing" aria-pressed="false">进行中</button>
+          <button class="chip status-done" data-status="done" aria-pressed="false">已完成</button>
+        </div>
+        <div id="list-plans"></div>
+      </section>
+
+      <!-- 留言板 -->
+      <section class="view" id="view-guestbook">
+        <h2 class="sec-title">留言板</h2>
+        <div id="list-gb"></div>
+      </section>
+
+      <div class="tip-modal" id="tip-modal">
+        <div class="tip-box">
+          <h3 style="margin-top:0">☕ 打赏支持</h3>
+          <p>谢谢你的喜欢！微信扫码打赏，金额随意。</p>
+          <img src="/images/your-tip-qr.jpg" alt="微信收款码" style="width:220px;height:220px;object-fit:contain;border:1px solid #eee;border-radius:8px">
+          <button class="btn primary" id="tip-close">知道了</button>
+        </div>
+      </div>
+
+      <!-- 阅读 -->
+      <section class="view" id="view-reader">
+        <button class="btn ghost small" id="reader-back">← 返回列表</button>
+        <article class="reader">
+          <h2 id="reader-title"></h2>
+          <div class="meta" id="reader-meta"></div>
+          <div class="body" id="reader-body"></div>
+          <div class="reader-actions">
+            <button class="btn" id="reader-pin"></button>
+            <button class="btn" id="reader-edit">编辑</button>
+            <button class="btn danger" id="reader-delete">删除</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- 文章编辑 -->
+      <section class="view" id="view-editor">
+        <h2 class="sec-title" id="editor-heading">写博客</h2>
+        <form class="form-card" id="post-form" novalidate>
+          <p class="form-error" id="post-error"></p>
+          <div class="field">
+            <label for="post-title">标题</label>
+            <input type="text" class="title-input" id="post-title" placeholder="给这篇起个标题" maxlength="120" />
+          </div>
+          <div class="field">
+            <label for="post-content">正文</label>
+            <textarea class="body-input" id="post-content" placeholder="从这里开始写…空一行就是新的一段。"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="post-tags">标签<span class="hint">多个标签用逗号隔开</span></label>
+              <input type="text" id="post-tags" placeholder="例如：随笔，生活" maxlength="120" />
+            </div>
+            <div class="field">
+              <label>置顶</label>
+              <div class="switch-row">
+                <button type="button" class="switch" id="post-pinned" role="switch" aria-checked="false" aria-label="置顶"></button>
+                <span id="post-pinned-lab">不置顶，排在普通文章里</span>
+              </div>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn primary">保存</button>
+            <button type="button" class="btn" id="post-cancel">取消</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 计划编辑 -->
+      <section class="view" id="view-plan-editor">
+        <h2 class="sec-title" id="plan-editor-heading">新建计划</h2>
+        <form class="form-card" id="plan-form" novalidate>
+          <p class="form-error" id="plan-error"></p>
+          <div class="field">
+            <label for="plan-title">计划名称</label>
+            <input type="text" class="title-input" id="plan-title" placeholder="想完成什么？" maxlength="120" />
+          </div>
+          <div class="field">
+            <label for="plan-desc">说明<span class="hint">可不填</span></label>
+            <textarea id="plan-desc" rows="3" placeholder="补充一点背景、步骤或备注…"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="plan-status">状态</label>
+              <select id="plan-status">
+                <option value="todo">待开始</option>
+                <option value="doing">进行中</option>
+                <option value="done">已完成</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="plan-due">目标日期<span class="hint">可不填</span></label>
+              <input type="date" id="plan-due" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="plan-progress">进度</label>
+            <div class="range-row">
+              <input type="range" id="plan-progress" min="0" max="100" step="1" value="0" />
+              <span><input type="number" class="pct-input" id="plan-progress-num" min="0" max="100" step="1" value="0" aria-label="进度百分比" /> %</span>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn primary">保存</button>
+            <button type="button" class="btn" id="plan-cancel">取消</button>
+          </div>
+        </form>
+      </section>
+
+      <footer class="colophon">
+        <span>纸间小记 · 写给自己的主页</span>
+        <span class="r" id="today-line"></span>
+      </footer>
+        </main>
+      </div>
+    </div>
+
+    <!-- 删除确认 -->
+    <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal">
+        <h3 id="modal-title">确认删除</h3>
+        <p id="modal-text"></p>
+        <div class="row">
+          <button class="btn" id="modal-cancel">取消</button>
+          <button class="btn primary" id="modal-ok">删除</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      "use strict";
+      /* ================= 数据层（浏览器本地存储） ================= */
+      var STORE_KEY = "tg-homepage-v1";
+      var store = loadStore();
+      var serverLoaded = false;
+      var serverSyncFailedShown = false;
+
+      function emptyStore() { return { posts: [], notes: [], plans: [], comments: [] }; }
+      function loadStore() {
+        try {
+          var raw = localStorage.getItem(STORE_KEY);
+          if (!raw) return emptyStore();
+          var data = JSON.parse(raw);
+          if (!data || !Array.isArray(data.posts) || !Array.isArray(data.notes) || !Array.isArray(data.plans)) return emptyStore();
+          if (!Array.isArray(data.comments)) data.comments = [];
+          return data;
+        } catch (e) { return emptyStore(); }
+      }
+      function saveLocal() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); }
+        catch (e) { toast("保存失败：浏览器存储空间不足或被禁用"); }
+      }
+      function saveStore() {
+        if (!isAdmin()) return;
+        saveLocal();
+        syncToServer();
+      }
+      function isAdmin() {
+        try { return !!sessionStorage.getItem("iorzn-admin-token"); } catch (e) { return false; }
+      }
+      /* 增删改只允许管理员：前端兜底（服务器端 /api/data 另有 401 校验） */
+      function needAdmin() {
+        if (isAdmin()) return true;
+        toast("仅管理员登录后才能新增、修改或删除内容");
+        return false;
+      }
+      function syncAdminClass() {
+        document.documentElement.classList.toggle("is-admin", isAdmin());
+      }
+      /* 把整站数据同步到服务器（仅管理员登录后同步；访客留言走 /api/comment） */
+      function syncToServer() {
+        if (!serverLoaded) return;
+        var tok = "";
+        try { tok = sessionStorage.getItem("iorzn-admin-token") || ""; } catch (e) {}
+        if (!tok) return;  /* 访客不做整站同步 */
+        try {
+          fetch("/api/data", { method: "POST", headers: { "Content-Type": "application/json", "X-Admin-Token": tok }, body: JSON.stringify(store) })
+            .then(function (res) {
+              if (!res.ok && !serverSyncFailedShown) { serverSyncFailedShown = true; toast("服务器同步失败，已先保存在本地"); }
+            })
+            .catch(function () {
+              if (!serverSyncFailedShown) { serverSyncFailedShown = true; toast("服务器同步失败，已先保存在本地"); }
+            });
+        } catch (e) { /* 忽略同步异常，本地数据已保存 */ }
+      }
+      /* 留言点赞/表情：只把增量发给服务器 */
+      function reactComment(id, emoji, delta) {
+        try {
+          fetch("/api/comment/react", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: id, emoji: emoji, delta: delta }) }).catch(function () {});
+        } catch (e) {}
+      }
+      /* 从服务器重新拉取最新数据 */
+      function reloadFromServer() {
+        fetch("/api/data").then(function (res) { return res.json(); }).then(function (data) {
+          if (data && Array.isArray(data.posts)) {
+            store = { posts: data.posts, notes: data.notes, plans: data.plans, comments: Array.isArray(data.comments) ? data.comments : [] };
+            serverLoaded = true;
+            try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+            render();
+          }
+        }).catch(function () {});
+      }
+      function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+
+      /* ================= 工具 ================= */
+      function $(id) { return document.getElementById(id); }
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      function fmtDate(ts) {
+        var d = new Date(ts);
+        return d.getFullYear() + " 年 " + (d.getMonth() + 1) + " 月 " + d.getDate() + " 日";
+      }
+      function fmtDue(iso) {
+        if (!iso) return "";
+        var p = iso.split("-");
+        if (p.length !== 3) return iso;
+        return Number(p[0]) + " 年 " + Number(p[1]) + " 月 " + Number(p[2]) + " 日";
+      }
+      function todayISO() {
+        var d = new Date();
+        var m = String(d.getMonth() + 1).padStart(2, "0");
+        var day = String(d.getDate()).padStart(2, "0");
+        return d.getFullYear() + "-" + m + "-" + day;
+      }
+      function parseTags(str) {
+        var seen = {}, out = [];
+        String(str || "").split(/[,，、]/).forEach(function (t) {
+          t = t.trim();
+          if (t && !seen[t]) { seen[t] = 1; out.push(t); }
+        });
+        return out.slice(0, 8);
+      }
+      function tagsHtml(tags) {
+        if (!tags || !tags.length) return "";
+        return '<span class="tags">' + tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</span>";
+      }
+      function stripMd(s) {
+        return String(s || "")
+          .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
+          .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+          .replace(/`([^`]*)`/g, "$1")
+          .replace(/\*\*([^*]*)\*\*/g, "$1")
+          .replace(/__([^_]*)__/g, "$1")
+          .replace(/[*_]/g, "")
+          .replace(/^#{1,6}\s*/gm, "")
+          .replace(/^>\s*/gm, "");
+      }
+      function excerptOf(text, n) {
+        var t = stripMd(text).replace(/\s+/g, " ").trim();
+        return t.length > n ? t.slice(0, n) + "…" : t;
+      }
+      function linkify(h) {
+        h = h.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, function (m, t, u) {
+          var dl = /\.apk(\?|$)/i.test(u) ? " download" : "";
+          return '<a href="' + u + '" target="_blank" rel="noopener"' + dl + ">" + t + "</a>";
+        });
+        h = h.replace(/(^|[\s>])(https?:\/\/[^\s<]+)/g, function (m, pre, u) {
+          var dl = /\.apk(\?|$)/i.test(u) ? " download" : "";
+          return pre + '<a href="' + u + '" target="_blank" rel="noopener"' + dl + ">" + u + "</a>";
+        });
+        return h;
+      }
+      function renderBody(text) {
+        return String(text || "").split(/\n\s*\n/).map(function (para) {
+          var p = para.trim();
+          if (!p) return "";
+          return "<p>" + linkify(esc(p).replace(/\n/g, "<br>")) + "</p>";
+        }).join("");
+      }
+      var toastTimer = null;
+      function toast(msg) {
+        var el = $("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2400);
+      }
+
+      /* ================= 界面状态 ================= */
+      var ui = {
+        view: "home",
+        search: { blog: "", notes: "", plans: "" },
+        tagFilter: { blog: "", notes: "" },
+        statusFilter: "",
+        reader: null,          /* {kind, id} */
+        editing: null,         /* {kind, id|null} */
+        editingPlan: null,     /* id|null */
+        confirmAction: null
+      };
+      var KIND_LABEL = { blog: "博客", notes: "心得" };
+      var STATUS_LABEL = { todo: "待开始", doing: "进行中", done: "已完成" };
+
+      function collectionOf(kind) { return kind === "blog" ? store.posts : store.notes; }
+      function findPost(kind, id) {
+        var arr = collectionOf(kind);
+        for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i];
+        return null;
+      }
+      function findPlan(id) {
+        for (var i = 0; i < store.plans.length; i++) if (store.plans[i].id === id) return store.plans[i];
+        return null;
+      }
+      function sortedPosts(kind) {
+        return collectionOf(kind).slice().sort(function (a, b) {
+          if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
+          return (b.updatedAt || 0) - (a.updatedAt || 0);
+        });
+      }
+      function sortedPlans() {
+        var order = { doing: 0, todo: 1, done: 2 };
+        return store.plans.slice().sort(function (a, b) {
+          var d = order[a.status] - order[b.status];
+          if (d) return d;
+          if (a.due && b.due) return a.due < b.due ? -1 : 1;
+          if (a.due) return -1;
+          if (b.due) return 1;
+          return (b.updatedAt || 0) - (a.updatedAt || 0);
+        });
+      }
+
+      /* ================= 视图切换 ================= */
+      var VIEWS = ["home", "blog", "notes", "plans", "guestbook", "reader", "editor", "plan-editor"];
+      function show(view) {
+        ui.view = view;
+        VIEWS.forEach(function (v) { $("view-" + v).classList.toggle("active", v === view); });
+        var tabFor = { home: "home", blog: "blog", notes: "notes", plans: "plans", guestbook: "guestbook",
+                       reader: ui.reader ? ui.reader.kind : "home",
+                       editor: ui.editing ? ui.editing.kind : "home",
+                       "plan-editor": "plans" }[view];
+        document.querySelectorAll("nav.tabs button").forEach(function (b) {
+          b.setAttribute("aria-selected", b.getAttribute("data-nav") === tabFor ? "true" : "false");
+        });
+        window.scrollTo(0, 0);
+        render();
+      }
+      function render() {
+        renderCounts();
+        if (ui.view === "home") renderHome();
+        else if (ui.view === "blog" || ui.view === "notes") renderList(ui.view);
+        else if (ui.view === "plans") renderPlans();
+        else if (ui.view === "guestbook") renderGuestbook();
+        else if (ui.view === "reader") renderReader();
+      }
+      function renderCounts() {
+        $("count-blog").textContent = store.posts.length ? "· " + store.posts.length : "";
+        $("count-notes").textContent = store.notes.length ? "· " + store.notes.length : "";
+        $("count-plans").textContent = store.plans.length ? "· " + store.plans.length : "";
+        $("count-gb").textContent = store.comments.length ? "· " + store.comments.length : "";
+      }
+
+      /* ================= 首页 ================= */
+      function renderHome() {
+        var doing = store.plans.filter(function (p) { return p.status === "doing"; }).length;
+        var done = store.plans.filter(function (p) { return p.status === "done"; }).length;
+        $("home-stats").innerHTML =
+          statHtml(store.posts.length, "博客文章", "blog") +
+          statHtml(store.notes.length, "心得记录", "notes") +
+          statHtml(doing, "进行中的计划", "plans", "doing") +
+          statHtml(done, "已完成的计划", "plans", "done");
+        var hb = sortedPosts("blog").slice(0, 6);
+        $("home-blog").innerHTML = hb.length ? hb.map(function (it) { return postCardHtml("blog", it, true); }).join("") : '<p class="home-empty">还没有博客。在博客栏目里写下第一篇吧。</p>';
+        var hn = sortedPosts("notes").slice(0, 3);
+        $("home-notes").innerHTML = hn.length ? hn.map(function (it) { return postCardHtml("notes", it, true); }).join("") : '<p class="home-empty">还没有心得。读完、学完、做完，顺手记一句也好。</p>';
+        var active = sortedPlans().filter(function (p) { return p.status !== "done"; }).slice(0, 3);
+        var gb = (store.comments || []).slice().sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); }).slice(0, 3);
+        $("home-gb").innerHTML = gb.length ? gb.map(function (c) { return commentHtml(c); }).join("") : '<p class="home-empty">还没有留言，来做第一个留言的人吧。</p>';
+        $("home-plans").innerHTML = active.length
+          ? active.map(function (p) { return planCardHtml(p, true); }).join("")
+          : '<p class="home-empty">暂时没有进行中的计划。去计划栏目里定一个小目标吧。</p>';
+      }
+      function statHtml(num, lab, goto, status) {
+        return '<button class="stat" data-goto="' + goto + '"' + (status ? ' data-status="' + status + '"' : "") + '><div class="num">' + num + '</div><div class="lab">' + lab + "</div></button>";
+      }
+
+      /* ================= 博客 / 心得列表 ================= */
+      function allTags(kind) {
+        var seen = {}, out = [];
+        collectionOf(kind).forEach(function (it) {
+          (it.tags || []).forEach(function (t) { if (!seen[t]) { seen[t] = 1; out.push(t); } });
+        });
+        return out;
+      }
+      function matchesSearch(it, q) {
+        if (!q) return true;
+        q = q.toLowerCase();
+        return it.title.toLowerCase().indexOf(q) >= 0 ||
+               String(it.content || "").toLowerCase().indexOf(q) >= 0 ||
+               (it.tags || []).some(function (t) { return t.toLowerCase().indexOf(q) >= 0; });
+      }
+      function renderList(kind) {
+        /* 标签筛选行 */
+        var tags = allTags(kind);
+        var cur = ui.tagFilter[kind];
+        $("tags-" + kind).innerHTML = tags.length
+          ? '<button class="chip" data-tag="" aria-pressed="' + (cur === "" ? "true" : "false") + '">全部标签</button>' +
+            tags.map(function (t) {
+              return '<button class="chip" data-tag="' + esc(t) + '" aria-pressed="' + (cur === t ? "true" : "false") + '">#' + esc(t) + "</button>";
+            }).join("")
+          : "";
+
+        var items = sortedPosts(kind).filter(function (it) {
+          if (cur && (it.tags || []).indexOf(cur) < 0) return false;
+          return matchesSearch(it, ui.search[kind]);
+        });
+        var box = $("list-" + kind);
+        if (!collectionOf(kind).length) {
+          box.innerHTML = '<div class="empty"><p class="big">这里还空着</p><p>' +
+            (kind === "blog" ? "第一篇博客还没动笔。不用想太多，先写下来再说。" : "第一条心得还没记。哪怕只有一句话，也是个开始。") +
+            '</p><button class="btn primary" data-new="' + kind + '">＋ 写第一' + (kind === "blog" ? "篇" : "条") + "</button></div>";
+          return;
+        }
+        if (!items.length) {
+          box.innerHTML = '<p class="no-result">没有找到符合条件的内容，换个关键词或标签试试。</p>';
+          return;
+        }
+        box.innerHTML = items.map(function (it) { return postCardHtml(kind, it); }).join("");
+      }
+      function postCardHtml(kind, it, compact) {
+        var mins = Math.max(1, Math.ceil(String(it.content || "").replace(/\s/g, "").length / 400));
+        var imgM = String(it.content || "").match(/!\[[^\]]*\]\(([^)\s]+)\)/);
+        var cover;
+        if (imgM) {
+          cover = '<img class="card-cover" src="' + esc(imgM[1]) + '" alt="" loading="lazy">';
+        } else {
+          var h = 0, s = String(it.title || "");
+          for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360;
+          var label = (it.tags && it.tags[0]) ? it.tags[0] : s.slice(0, 4);
+          cover = '<div class="card-cover card-cover-ph" style="background:linear-gradient(135deg,hsl(' + h + ',55%,45%),hsl(' + ((h + 45) % 360) + ',60%,32%))"><span>' + esc(label) + '</span></div>';
+        }
+        return '<article class="card has-cover' + (compact ? " compact" : "") + '"><div class="card-main">' +
+          '<div class="ttl"><h3><button data-read="' + kind + ":" + it.id + '">' + esc(it.title) + "</button></h3>" +
+          (it.pinned ? '<span class="pin-badge">置顶</span>' : "") + '<span class="card-arrow" aria-hidden="true">›</span></div>' +
+          '<div class="meta"><span>' + fmtDate(it.updatedAt) + "</span><span>约 " + mins + " 分钟阅读</span>" + tagsHtml(it.tags) + "</div>" +
+          (it.content ? '<p class="excerpt">' + esc(excerptOf(it.content, 140)) + "</p>" : "") +
+          (compact ? "" :
+          '<div class="card-actions">' +
+            '<button data-read="' + kind + ":" + it.id + '">阅读全文</button>' +
+            (isAdmin() ?
+            '<button data-edit="' + kind + ":" + it.id + '">编辑</button>' +
+            '<button data-pin="' + kind + ":" + it.id + '">' + (it.pinned ? "取消置顶" : "置顶") + "</button>" +
+            '<span class="sp"></span>' +
+            '<button class="del" data-del="' + kind + ":" + it.id + '">删除</button>' : "") +
+          "</div>") + '</div>' + cover + "</article>";
+      }
+
+      /* ================= 阅读页 ================= */
+      function openReader(kind, id) {
+        ui.reader = { kind: kind, id: id };
+        show("reader");
+      }
+      function renderReader() {
+        if (!ui.reader) return;
+        var it = findPost(ui.reader.kind, ui.reader.id);
+        if (!it) { show(ui.reader.kind); return; }
+        $("reader-title").textContent = it.title;
+        $("reader-meta").innerHTML = "<span>" + fmtDate(it.updatedAt) + "</span>" +
+          (it.pinned ? '<span class="pin-badge">置顶</span>' : "") + tagsHtml(it.tags);
+        $("reader-body").innerHTML = it.content ? renderBody(it.content) : '<p style="color:var(--muted)">（正文为空）</p>';
+        $("reader-pin").textContent = it.pinned ? "取消置顶" : "置顶";
+      }
+
+      /* ================= 计划 ================= */
+      function isOverdue(p) {
+        return p.due && p.status !== "done" && p.due < todayISO();
+      }
+      function planCardHtml(p, compact) {
+        var pct = Math.max(0, Math.min(100, Number(p.progress) || 0));
+        var dueHtml = p.due
+          ? '<span class="due' + (isOverdue(p) ? " overdue" : "") + '">目标日期：' + fmtDue(p.due) + (isOverdue(p) ? "（已过期）" : "") + "</span>"
+          : "<span>未设目标日期</span>";
+        var actions = compact ? "" :
+          '<div class="card-actions">' +
+            '<button data-plan-edit="' + p.id + '">编辑</button>' +
+            (p.status !== "done" ? '<button data-plan-done="' + p.id + '">标为完成</button>' : '<button data-plan-reopen="' + p.id + '">重新打开</button>') +
+            '<span class="sp"></span>' +
+            '<button class="del" data-plan-del="' + p.id + '">删除</button>' +
+          "</div>";
+        return '<article class="card">' +
+          '<div class="ttl"><h3>' + esc(p.title) + '</h3><span class="status-badge ' + p.status + '">' + STATUS_LABEL[p.status] + '</span><span class="card-arrow" aria-hidden="true">›</span></div>' +
+          '<div class="meta">' + dueHtml + "</div>" +
+          (p.desc ? '<p class="plan-desc">' + esc(p.desc) + "</p>" : "") +
+          '<div class="progress-line"><div class="progress-track"><div class="progress-fill' + (p.status === "done" ? " done" : "") + '" style="width:' + pct + '%"></div></div>' +
+          '<span class="progress-pct">' + pct + "%</span></div>" +
+          actions + "</article>";
+      }
+      function renderPlans() {
+        document.querySelectorAll("#status-filter .chip").forEach(function (c) {
+          c.setAttribute("aria-pressed", c.getAttribute("data-status") === ui.statusFilter ? "true" : "false");
+        });
+        var q = ui.search.plans.toLowerCase();
+        var items = sortedPlans().filter(function (p) {
+          if (ui.statusFilter && p.status !== ui.statusFilter) return false;
+          if (q && p.title.toLowerCase().indexOf(q) < 0 && String(p.desc || "").toLowerCase().indexOf(q) < 0) return false;
+          return true;
+        });
+        var box = $("list-plans");
+        if (!store.plans.length) {
+          box.innerHTML = '<div class="empty"><p class="big">还没有计划</p><p>把想做的事写下来，定个目标日期，再难的事也能一步步推进。</p><button class="btn primary" id="empty-new-plan">＋ 新建第一个计划</button></div>';
+          var b = $("empty-new-plan");
+          if (b) b.addEventListener("click", function () { if (isAdmin()) openPlanEditor(null); });
+          return;
+        }
+        box.innerHTML = items.length ? items.map(function (p) { return planCardHtml(p, false); }).join("")
+          : '<p class="no-result">没有符合条件的计划。</p>';
+      }
+
+      /* ================= 文章编辑 ================= */
+      function setPinnedSwitch(on) {
+        $("post-pinned").setAttribute("aria-checked", on ? "true" : "false");
+        $("post-pinned-lab").textContent = on ? "已置顶，会排在列表最前面" : "不置顶，排在普通文章里";
+      }
+      function pinnedSwitchOn() { return $("post-pinned").getAttribute("aria-checked") === "true"; }
+      function openEditor(kind, id) {
+        if (!needAdmin()) return;
+        ui.editing = { kind: kind, id: id || null };
+        var it = id ? findPost(kind, id) : null;
+        $("editor-heading").textContent = (it ? "编辑" : "写") + KIND_LABEL[kind];
+        $("post-title").value = it ? it.title : "";
+        $("post-content").value = it ? it.content : "";
+        $("post-tags").value = it ? (it.tags || []).join("，") : "";
+        setPinnedSwitch(it ? !!it.pinned : false);
+        $("post-error").classList.remove("show");
+        show("editor");
+        setTimeout(function () { $("post-title").focus(); }, 30);
+      }
+      $("post-pinned").addEventListener("click", function () { setPinnedSwitch(!pinnedSwitchOn()); });
+      $("post-form").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        if (!needAdmin()) return;
+        var kind = ui.editing.kind;
+        var title = $("post-title").value.trim();
+        var content = $("post-content").value.trim();
+        var err = $("post-error");
+        if (!title) { err.textContent = "标题不能为空。"; err.classList.add("show"); $("post-title").focus(); return; }
+        if (!content) { err.textContent = "正文不能为空，多少写一点吧。"; err.classList.add("show"); $("post-content").focus(); return; }
+        var now = Date.now();
+        if (ui.editing.id) {
+          var it = findPost(kind, ui.editing.id);
+          it.title = title; it.content = content;
+          it.tags = parseTags($("post-tags").value);
+          it.pinned = pinnedSwitchOn(); it.updatedAt = now;
+          toast("已保存修改");
+        } else {
+          collectionOf(kind).push({
+            id: uid(), title: title, content: content,
+            tags: parseTags($("post-tags").value),
+            pinned: pinnedSwitchOn(), createdAt: now, updatedAt: now
+          });
+          toast(kind === "blog" ? "博客已发布" : "心得已记下");
+        }
+        saveStore();
+        show(kind);
+      });
+      $("post-cancel").addEventListener("click", function () { show(ui.editing ? ui.editing.kind : "home"); });
+
+      /* ================= 计划编辑 ================= */
+      function syncProgress(fromRange) {
+        var r = $("plan-progress"), n = $("plan-progress-num");
+        if (fromRange) n.value = r.value;
+        else {
+          var v = Math.max(0, Math.min(100, Number(n.value) || 0));
+          n.value = v; r.value = v;
+        }
+        var st = $("plan-status");
+        if (Number(r.value) >= 100) st.value = "done";
+        else if (st.value === "done") st.value = Number(r.value) > 0 ? "doing" : "todo";
+      }
+      $("plan-progress").addEventListener("input", function () { syncProgress(true); });
+      $("plan-progress-num").addEventListener("input", function () { syncProgress(false); });
+      $("plan-status").addEventListener("change", function () {
+        if (this.value === "done") { $("plan-progress").value = 100; $("plan-progress-num").value = 100; }
+      });
+      function openPlanEditor(id) {
+        if (!needAdmin()) return;
+        ui.editingPlan = id || null;
+        var p = id ? findPlan(id) : null;
+        $("plan-editor-heading").textContent = p ? "编辑计划" : "新建计划";
+        $("plan-title").value = p ? p.title : "";
+        $("plan-desc").value = p ? (p.desc || "") : "";
+        $("plan-status").value = p ? p.status : "todo";
+        $("plan-due").value = p ? (p.due || "") : "";
+        $("plan-progress").value = p ? p.progress : 0;
+        $("plan-progress-num").value = p ? p.progress : 0;
+        $("plan-error").classList.remove("show");
+        show("plan-editor");
+        setTimeout(function () { $("plan-title").focus(); }, 30);
+      }
+      $("plan-form").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        if (!needAdmin()) return;
+        var title = $("plan-title").value.trim();
+        var err = $("plan-error");
+        if (!title) { err.textContent = "计划名称不能为空。"; err.classList.add("show"); $("plan-title").focus(); return; }
+        var status = $("plan-status").value;
+        var progress = Math.max(0, Math.min(100, Number($("plan-progress").value) || 0));
+        if (status === "done") progress = 100;
+        var now = Date.now();
+        if (ui.editingPlan) {
+          var p = findPlan(ui.editingPlan);
+          p.title = title; p.desc = $("plan-desc").value.trim();
+          p.status = status; p.progress = progress;
+          p.due = $("plan-due").value || ""; p.updatedAt = now;
+          toast("计划已更新");
+        } else {
+          store.plans.push({
+            id: uid(), title: title, desc: $("plan-desc").value.trim(),
+            status: status, progress: progress, due: $("plan-due").value || "",
+            createdAt: now, updatedAt: now
+          });
+          toast("计划已创建");
+        }
+        saveStore();
+        show("plans");
+      });
+      $("plan-cancel").addEventListener("click", function () { show("plans"); });
+      $("btn-new-plan").addEventListener("click", function () { if (isAdmin()) openPlanEditor(null); });
+
+      /* ================= 删除确认 ================= */
+      function askConfirm(text, action) {
+        $("modal-text").textContent = text;
+        ui.confirmAction = action;
+        $("modal-backdrop").classList.add("open");
+      }
+      $("modal-cancel").addEventListener("click", function () { $("modal-backdrop").classList.remove("open"); ui.confirmAction = null; });
+      $("modal-backdrop").addEventListener("click", function (ev) {
+        if (ev.target === this) { this.classList.remove("open"); ui.confirmAction = null; }
+      });
+      $("modal-ok").addEventListener("click", function () {
+        $("modal-backdrop").classList.remove("open");
+        if (ui.confirmAction) { var fn = ui.confirmAction; ui.confirmAction = null; fn(); }
+      });
+
+      function deletePost(kind, id) {
+        if (!needAdmin()) return;
+        var it = findPost(kind, id);
+        askConfirm("确定要删除《" + (it ? it.title : "") + "》吗？删掉后无法恢复。", function () {
+          var arr = collectionOf(kind);
+          store[kind === "blog" ? "posts" : "notes"] = arr.filter(function (x) { return x.id !== id; });
+          saveStore();
+          toast("已删除");
+          show(kind);
+        });
+      }
+      function togglePin(kind, id) {
+        if (!needAdmin()) return;
+        var it = findPost(kind, id);
+        if (!it) return;
+        it.pinned = !it.pinned;
+        it.updatedAt = Date.now();
+        saveStore();
+        toast(it.pinned ? "已置顶" : "已取消置顶");
+        render();
+      }
+
+      /* ================= 留言板 ================= */
+      var GB_EMOJIS = ["👍", "❤️", "😂", "🔥", "😮", "👏"];
+      var gbEmoji = "";
+      var gbLiked = {};
+      try { gbLiked = JSON.parse(localStorage.getItem("tg-gb-liked") || "{}"); } catch (e) { gbLiked = {}; }
+      function videoEmbed(url) {
+        if (!url) return "";
+        var m = String(url).match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/);
+        if (m) return '<div class="c-video"><iframe src="https://www.youtube.com/embed/' + m[1] + '" allowfullscreen></iframe></div>';
+        var b = String(url).match(/BV([A-Za-z0-9]{10})/);
+        if (b) return '<div class="c-video"><iframe src="https://player.bilibili.com/player.html?bvid=BV' + b[1] + '" allowfullscreen></iframe></div>';
+        return '<p><a href="' + esc(url) + '" target="_blank" rel="noopener">▶ 观看视频</a></p>';
+      }
+      function commentHtml(c) {
+        var r = c.reactions || {};
+        var btns = GB_EMOJIS.map(function (e) {
+          var n = r[e] || 0;
+          var on = gbLiked[c.id + ":" + e] ? " on" : "";
+          return '<button type="button" class="react' + on + '" data-gb-react="' + c.id + ":" + e + '">' + e + (n ? " " + n : "") + "</button>";
+        }).join("");
+        return '<article class="comment"><div class="c-head"><span class="c-name">' + esc(c.name || "访客") + '</span>' +
+          (c.emoji ? '<span class="c-emoji">' + esc(c.emoji) + "</span>" : "") +
+          '<span class="c-date">' + fmtDate(c.createdAt) + "</span></div>" +
+          '<p class="c-text">' + esc(c.text) + "</p>" + videoEmbed(c.video) +
+          '<div class="reactions"><button type="button" class="like' + (gbLiked[c.id + ":like"] ? " on" : "") + '" data-gb-like="' + c.id + '">👍 点赞' + (c.likes ? " " + c.likes : "") + "</button>" + btns +
+          (isAdmin() ? '<button type="button" data-gb-del="' + c.id + '">删除</button>' : "") + "</div></article>";
+      }
+      function renderGuestbook() {
+        var list = (store.comments || []).slice().sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+        $("list-gb").innerHTML = list.length ? list.map(function (c) { return commentHtml(c); }).join("") : '<p class="home-empty">还没有留言，来做第一个留言的人吧。</p>';
+      }
+      document.addEventListener("click", function (ev) {
+        var lk = ev.target.closest("[data-gb-like]");
+        if (lk) { var c1 = (store.comments || []).find(function (x) { return x.id === lk.getAttribute("data-gb-like"); });
+          if (c1) { var d1 = 1; if (gbLiked[c1.id + ":like"]) { c1.likes = Math.max(0, (c1.likes || 0) - 1); delete gbLiked[c1.id + ":like"]; d1 = -1; } else { c1.likes = (c1.likes || 0) + 1; gbLiked[c1.id + ":like"] = 1; }
+            try { localStorage.setItem("tg-gb-liked", JSON.stringify(gbLiked)); } catch (e) {}
+            saveLocal(); reactComment(c1.id, "", d1); render(); } return; }
+        var rc = ev.target.closest("[data-gb-react]");
+        if (rc) { var parts = rc.getAttribute("data-gb-react").split(":"); var c2 = (store.comments || []).find(function (x) { return x.id === parts[0]; });
+          if (c2) { c2.reactions = c2.reactions || {}; var key = c2.id + ":" + parts[1]; var d2 = 1;
+            if (gbLiked[key]) { c2.reactions[parts[1]] = Math.max(0, (c2.reactions[parts[1]] || 0) - 1); delete gbLiked[key]; d2 = -1; } else { c2.reactions[parts[1]] = (c2.reactions[parts[1]] || 0) + 1; gbLiked[key] = 1; }
+            try { localStorage.setItem("tg-gb-liked", JSON.stringify(gbLiked)); } catch (e) {}
+            saveLocal(); reactComment(c2.id, parts[1], d2); render(); } return; }
+        var dl = ev.target.closest("[data-gb-del]");
+        if (dl) { if (!isAdmin()) return; var id = dl.getAttribute("data-gb-del");
+          askConfirm("确定要删除这条留言吗？", function () { store.comments = (store.comments || []).filter(function (x) { return x.id !== id; }); saveStore(); toast("留言已删除"); render(); }); return; }
+      });
+      $("gb-emoji").addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-emoji]"); if (!b) return;
+        var picked = b.getAttribute("data-emoji");
+        gbEmoji = (gbEmoji === picked) ? "" : picked;
+        document.querySelectorAll("#gb-emoji button").forEach(function (x) { x.classList.toggle("sel", !!gbEmoji && x === b); });
+      });
+      $("gb-form").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var text = $("gb-text").value.trim();
+        if (!text && gbEmoji) text = gbEmoji;
+        if (!text) { toast("先写点什么，或者点个表情再发表"); return; }
+        var payload = { name: $("gb-name").value.trim() || "访客", text: text, emoji: gbEmoji };
+        fetch("/api/comment", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+          .then(function (res) { return res.json().then(function (j) { return { ok: res.ok, j: j }; }); })
+          .then(function (r) {
+            if (r.ok && r.j.ok) {
+              $("gb-text").value = ""; gbEmoji = "";
+              document.querySelectorAll("#gb-emoji button").forEach(function (x) { x.classList.remove("sel"); });
+              toast("留言已发表");
+              reloadFromServer();
+            } else { toast((r.j && r.j.error) || "留言发表失败，稍后再试"); }
+          })
+          .catch(function () { toast("留言发表失败，稍后再试"); });
+      });
+      $("btn-tip").addEventListener("click", function () { $("tip-modal").classList.add("open"); });
+      $("tip-close").addEventListener("click", function () { $("tip-modal").classList.remove("open"); });
+      $("tip-modal").addEventListener("click", function (ev) { if (ev.target === this) this.classList.remove("open"); });
+
+      /* ================= 全局点击委托 ================= */
+      document.addEventListener("click", function (ev) {
+        var t = ev.target.closest("[data-nav],[data-goto],[data-new],[data-read],[data-edit],[data-pin],[data-del],[data-plan-edit],[data-plan-del],[data-plan-done],[data-plan-reopen],[data-tag]");
+        if (!t) return;
+        if (t.hasAttribute("data-nav")) { if (t.getAttribute("data-nav") === "plans") ui.statusFilter = ""; show(t.getAttribute("data-nav")); }
+        else if (t.hasAttribute("data-goto")) { if (t.hasAttribute("data-status")) ui.statusFilter = t.getAttribute("data-status"); show(t.getAttribute("data-goto")); }
+        else if (t.hasAttribute("data-new")) { if (!isAdmin()) return; openEditor(t.getAttribute("data-new"), null); }
+        else if (t.hasAttribute("data-read")) { var r = t.getAttribute("data-read").split(":"); openReader(r[0], r[1]); }
+        else if (t.hasAttribute("data-edit")) { if (!isAdmin()) return; var e = t.getAttribute("data-edit").split(":"); openEditor(e[0], e[1]); }
+        else if (t.hasAttribute("data-pin")) { if (!isAdmin()) return; var p = t.getAttribute("data-pin").split(":"); togglePin(p[0], p[1]); }
+        else if (t.hasAttribute("data-del")) { if (!isAdmin()) return; var d = t.getAttribute("data-del").split(":"); deletePost(d[0], d[1]); }
+        else if (t.hasAttribute("data-plan-edit")) { if (!isAdmin()) return; openPlanEditor(t.getAttribute("data-plan-edit")); }
+        else if (t.hasAttribute("data-plan-del")) {
+          if (!isAdmin()) return;
+          var plan = findPlan(t.getAttribute("data-plan-del"));
+          askConfirm("确定要删除计划「" + (plan ? plan.title : "") + "」吗？删掉后无法恢复。", function () {
+            store.plans = store.plans.filter(function (x) { return x.id !== plan.id; });
+            saveStore(); toast("计划已删除"); render();
+          });
+        }
+        else if (t.hasAttribute("data-plan-done")) {
+          if (!isAdmin()) return;
+          var pd = findPlan(t.getAttribute("data-plan-done"));
+          if (pd) { pd.status = "done"; pd.progress = 100; pd.updatedAt = Date.now(); saveStore(); toast("计划已完成，恭喜"); render(); }
+        }
+        else if (t.hasAttribute("data-plan-reopen")) {
+          if (!isAdmin()) return;
+          var pr = findPlan(t.getAttribute("data-plan-reopen"));
+          if (pr) { pr.status = pr.progress > 0 ? "doing" : "todo"; pr.updatedAt = Date.now(); saveStore(); toast("计划已重新打开"); render(); }
+        }
+        else if (t.hasAttribute("data-tag")) {
+          var kind = ui.view;
+          if (kind === "blog" || kind === "notes") { ui.tagFilter[kind] = t.getAttribute("data-tag"); render(); }
+        }
+      });
+
+      /* 搜索与状态筛选 */
+      $("search-blog").addEventListener("input", function () { ui.search.blog = this.value.trim(); renderList("blog"); });
+      $("search-notes").addEventListener("input", function () { ui.search.notes = this.value.trim(); renderList("notes"); });
+      $("search-plans").addEventListener("input", function () { ui.search.plans = this.value.trim(); renderPlans(); });
+      $("status-filter").addEventListener("click", function (ev) {
+        var c = ev.target.closest("[data-status]");
+        if (!c) return;
+        ui.statusFilter = c.getAttribute("data-status");
+        renderPlans();
+      });
+
+      /* 阅读页按钮 */
+      $("reader-back").addEventListener("click", function () { show(ui.reader ? ui.reader.kind : "home"); });
+      $("reader-edit").addEventListener("click", function () { if (ui.reader) openEditor(ui.reader.kind, ui.reader.id); });
+      $("reader-delete").addEventListener("click", function () { if (ui.reader) deletePost(ui.reader.kind, ui.reader.id); });
+      $("reader-pin").addEventListener("click", function () { if (ui.reader) togglePin(ui.reader.kind, ui.reader.id); });
+
+      /* ================= 导出 / 导入 ================= */
+      $("btn-export").addEventListener("click", function () {
+        var payload = { app: "tg-homepage", version: 1, exportedAt: new Date().toISOString(), data: store };
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "个人主页备份-" + todayISO() + ".json";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+        toast("备份文件已下载");
+      });
+      $("btn-import").addEventListener("click", function () { $("import-file").click(); });
+      $("import-file").addEventListener("change", function () {
+        if (!needAdmin()) { this.value = ""; return; }
+        var file = this.files && this.files[0];
+        this.value = "";
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var parsed = JSON.parse(String(reader.result || ""));
+            var data = parsed && parsed.data ? parsed.data : parsed;
+            if (!data || !Array.isArray(data.posts) || !Array.isArray(data.notes) || !Array.isArray(data.plans)) throw new Error("bad");
+            askConfirm("导入会覆盖当前浏览器里的全部博客、心得和计划，确定继续吗？", function () {
+              store = { posts: data.posts, notes: data.notes, plans: data.plans, comments: Array.isArray(data.comments) ? data.comments : [] };
+              saveStore();
+              ui.tagFilter = { blog: "", notes: "" };
+              toast("导入完成");
+              show("home");
+            });
+          } catch (e) { toast("导入失败：这不是有效的备份文件"); }
+        };
+        reader.readAsText(file);
+      });
+
+      /* ================= 启动 ================= */
+      (function init() {
+        var d = new Date();
+        var week = ["日", "一", "二", "三", "四", "五", "六"][d.getDay()];
+        $("today-line").textContent = d.getFullYear() + " 年 " + (d.getMonth() + 1) + " 月 " + d.getDate() + " 日 · 星期" + week;
+        show("home");
+        syncAdminClass();
+        /* 校验管理员令牌：过期/无效则立刻退回访客 */
+        try {
+          var _t = sessionStorage.getItem("iorzn-admin-token");
+          if (_t) fetch("/api/admin-check?token=" + encodeURIComponent(_t)).then(function (r) { return r.json(); }).then(function (j) {
+            if (!j.ok) { sessionStorage.removeItem("iorzn-admin-token"); syncAdminClass(); render(); }
+          }).catch(function () {});
+        } catch (e) {}
+        /* 优先用服务器数据（失败则继续用本地缓存） */
+        try {
+          fetch("/api/data").then(function (res) {
+            if (!res.ok) throw new Error("http " + res.status);
+            return res.json();
+          }).then(function (data) {
+            if (data && Array.isArray(data.posts) && Array.isArray(data.notes) && Array.isArray(data.plans)) {
+              store = { posts: data.posts, notes: data.notes, plans: data.plans, comments: Array.isArray(data.comments) ? data.comments : [] };
+              try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+              render();
+            }
+          }).catch(function () { /* 服务器不可用，保留本地数据 */ })
+          .finally(function () { serverLoaded = true; });
+        } catch (e) { serverLoaded = true; }
+      })();
+    </script>
+    <script>window.addEventListener("load",function(){setTimeout(function(){document.getElementById("loader").classList.add("done")},700)});setTimeout(function(){var l=document.getElementById("loader");if(l)l.classList.add("done")},2500);</script>
+<script>
+      (function(){var a=document.getElementById('bgm');if(!a)return;
+        var playBtn=document.getElementById('play-btn'), muteBtn=document.getElementById('mute-btn'),
+            seek=document.getElementById('seek'), vol=document.getElementById('vol-slider'),
+            timeEl=document.getElementById('time');
+        function fmt(t){ if(!isFinite(t)) t=0; var m=Math.floor(t/60), s=Math.floor(t%60); return m+':'+(s<10?'0':'')+s; }
+        a.volume=0.3; a.muted=false;
+        if(vol) vol.value=30;
+        function syncPlay(){ if(playBtn) playBtn.textContent=a.paused?'▶':'⏸'; }
+        function syncTime(){ if(timeEl) timeEl.textContent=fmt(a.currentTime)+' / '+fmt(a.duration); if(seek&&a.duration) seek.value=Math.round(a.currentTime/a.duration*100); }
+        function syncVol(){ if(vol) vol.value=a.muted?0:Math.round(a.volume*100); var nmMute=a.muted||a.volume===0; if(nmBar0) nmBar0.classList.toggle('is-muted',nmMute); if(vol) vol.style.setProperty('--p',(nmMute?0:Math.round(a.volume*100))+'%'); }
+        var nmSong=document.getElementById('nm-song'), nmBar=document.getElementById('nav-music'), nmBar0=nmBar;
+        function togglePlay(){ if(a.paused){a.muted=false;a.play().catch(function(){});} else a.pause(); }
+        if(nmSong) nmSong.addEventListener('click',togglePlay);
+        if(nmSong) ['pointerdown','touchstart','keydown'].forEach(function(ev){ nmSong.addEventListener(ev,function(e){ e.stopPropagation(); },{passive:true}); });
+        function syncFull(){ var b=document.querySelector('.music .song b'); if(!b) return; var t=b.textContent.replace(/^\s*♪\s*/,'').trim(); if(b.textContent!==t) b.textContent=t; var f=document.getElementById('nm-full'); if(f){ f.textContent=t; f.title=t; } if(nmSong) nmSong.setAttribute('data-full',t); }
+        function syncNm(){ if(!nmBar) return; var on=!a.paused; nmBar.classList.toggle('is-playing',on); if(nmSong){ nmSong.setAttribute('aria-pressed',on?'true':'false'); syncFull(); nmSong.title=(nmSong.getAttribute('data-full')||'')+(on?' · 正在播放，点击暂停':' · 点击播放 / 暂停'); } }
+        a.addEventListener('play',syncNm); a.addEventListener('pause',syncNm); syncNm();
+        var nmStatusT=document.getElementById('nm-status-t'); function syncStatus(){ if(nmStatusT) nmStatusT.textContent=a.paused?'已暂停':((a.muted||a.volume===0)?'播放中 · 已静音':'播放中'); }
+        a.addEventListener('play',syncStatus); a.addEventListener('pause',syncStatus); a.addEventListener('volumechange',syncStatus); syncStatus();
+        var nmPP=document.getElementById('nm-pp'); if(nmPP) nmPP.addEventListener('click',function(e){ e.stopPropagation(); togglePlay(); });
+        (function(){
+          if(!nmBar) return;
+          var pop=document.getElementById('nm-pop'), pct=document.getElementById('nm-pct');
+          var coarse=window.matchMedia&&matchMedia('(hover: none)').matches;
+          function setOpen(v){ nmBar.classList.toggle('vol-open',!!v); if(nmSong) nmSong.setAttribute('aria-expanded',v?'true':'false'); }
+          function updPct(){ if(pct) pct.textContent=((a.muted||a.volume===0)?0:Math.round(a.volume*100))+'%'; }
+          a.addEventListener('volumechange',updPct); updPct();
+          // 触屏：点歌名播放/暂停，同时展开音量小面板；点面板外关闭
+          if(nmSong) nmSong.addEventListener('click',function(){ if(coarse||(window.matchMedia&&matchMedia('(hover: none)').matches)) setOpen(true); });
+          document.addEventListener('pointerdown',function(e){ if(nmBar.classList.contains('vol-open')&&!nmBar.contains(e.target)) setOpen(false); },true);
+          document.addEventListener('keydown',function(e){ if(e.key==='Escape') setOpen(false); });
+          nmBar.addEventListener('focusout',function(e){ if(!nmBar.contains(e.relatedTarget)) setOpen(false); });
+          // 鼠标悬停：用 JS 切换 nm-hover，不依赖 hover 媒体查询
+          nmBar.addEventListener('pointerenter',function(e){ if(e.pointerType==='mouse') nmBar.classList.add('nm-hover'); });
+          nmBar.addEventListener('pointerleave',function(e){ if(e.pointerType==='mouse') nmBar.classList.remove('nm-hover'); });
+          // 鼠标移出后收起（键盘焦点仍在内部时保留）
+          if(pop) ['pointerdown','touchstart'].forEach(function(ev){ pop.addEventListener(ev,function(e){ e.stopPropagation(); },{passive:true}); });
+        })();
+        if(playBtn) playBtn.addEventListener('click',function(){ if(a.paused){a.muted=false;a.play().catch(function(){});} else a.pause(); });
+        if(muteBtn) muteBtn.addEventListener('click',function(){ a.muted=!a.muted; syncVol(); });
+        if(seek) seek.addEventListener('input',function(){ if(a.duration) a.currentTime=seek.value/100*a.duration; });
+        if(vol) vol.addEventListener('input',function(){ a.muted=false; a.volume=vol.value/100; syncVol(); });
+        a.addEventListener('play',function(){syncPlay();stopUnlock();});
+        a.addEventListener('pause',syncPlay);
+        a.addEventListener('timeupdate',syncTime);
+        a.addEventListener('loadedmetadata',syncTime);
+        a.addEventListener('volumechange',syncVol);
+        var evs=['pointerdown','keydown','touchstart','wheel','scroll'];
+        var unlock=function(e){if(e&&e.target&&e.target.closest&&e.target.closest('#nm-song'))return;if(a.paused){a.muted=false;var p=a.play();if(p&&p.catch)p.catch(function(){})}};
+        var timer=setInterval(function(){if(!a.paused){stopUnlock();return;} a.muted=false; var p=a.play(); if(p&&p.catch)p.catch(function(){})},1000);
+        function stopUnlock(){clearInterval(timer);evs.forEach(function(ev){document.removeEventListener(ev,unlock)});}
+        evs.forEach(function(ev){document.addEventListener(ev,unlock,{passive:true})});
+        syncPlay(); syncVol(); syncTime();
+        fetch('music.json').then(function(r){return r.json();}).then(function(m){ if(m&&m.title){var b=document.querySelector('.music .song b'); if(b) b.textContent='♪ '+m.title;} syncFull(); }).catch(function(){});
+        var up=document.getElementById('up-music');
+        if(up) up.addEventListener('change',function(){
+          var f=up.files&&up.files[0]; if(!f) return;
+          if(f.size>15*1024*1024){ alert('文件太大，MP3 不能超过 15MB'); up.value=''; return; }
+          var title=f.name.replace(/\.mp3$/i,'');
+          var rd=new FileReader();
+          rd.onload=function(){
+            fetch('/api/music',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:title,data:rd.result})})
+            .then(function(r){return r.json();}).then(function(d){
+              if(d&&d.ok){ var b=document.querySelector('.music .song b'); if(b) b.textContent='♪ '+d.title; syncFull();
+                a.src='galen-no-footsteps.mp3?v='+Date.now(); a.load(); a.muted=false; a.play().catch(function(){});
+                alert('上传成功，正在播放：'+d.title);
+              } else alert('上传失败：'+(d&&d.error||'未知错误'));
+            }).catch(function(){ alert('上传失败，网络错误'); });
+          };
+          rd.readAsDataURL(f); up.value='';
+        });
+      })();
+    </script>
+<script>
+      (function(){var bar=document.querySelector('.music');if(!bar||bar.classList.contains('nav-music'))return;
+        var sx,sy,ox,oy,dragging=false;
+        function start(e){if(e.target.closest('audio')||e.target.closest('input')||e.target.closest('button'))return;dragging=true;bar.style.transition='none';
+          var r=bar.getBoundingClientRect();ox=r.left;oy=r.top;sx=e.clientX;sy=e.clientY;
+          bar.style.left=r.left+'px';bar.style.top=r.top+'px';bar.style.right='auto';bar.style.bottom='auto';bar.style.cursor='grabbing';e.preventDefault();}
+        function move(e){if(!dragging)return;bar.style.left=Math.max(0,Math.min(window.innerWidth-bar.offsetWidth,ox+e.clientX-sx))+'px';bar.style.top=Math.max(0,Math.min(window.innerHeight-60,oy+e.clientY-sy))+'px';}
+        function end(){dragging=false;bar.style.cursor='';}
+        bar.addEventListener('pointerdown',start);
+        window.addEventListener('pointermove',move);
+        window.addEventListener('pointerup',end);
+      })();
+    </script>
+<script>
+      (function(){
+        var isAdmin = location.hash==='#admin'||new URLSearchParams(location.search).get('admin')==='1';
+        if(!isAdmin) return;
+        var box=document.getElementById('data-box'), login=document.getElementById('admin-login'), stats=document.getElementById('visitor-stats');
+        function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+        function loadStats(){
+          var body=document.getElementById('visitor-stats-body'); if(!body) return;
+          var tok=sessionStorage.getItem('iorzn-admin-token')||'';
+          fetch('/api/stats?token='+encodeURIComponent(tok)).then(function(r){return r.json();}).then(function(j){
+            if(!j.ok){ return; }
+            var h='<p class="dn" style="margin:0 0 10px">总共 '+j.total+' 次页面访问，'+j.uniqueIps+' 个不同 IP。'+esc(j.note||'')+'</p>';
+            h+='<p style="margin:0 0 4px;font-weight:700;font-size:14px">按 IP</p>';
+            h+='<table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:12px"><tr><th style="text-align:left;border-bottom:1px solid var(--line-soft);padding:4px 6px">IP</th><th style="text-align:left;border-bottom:1px solid var(--line-soft);padding:4px 6px">次数</th><th style="text-align:left;border-bottom:1px solid var(--line-soft);padding:4px 6px">看过的页面</th><th style="text-align:left;border-bottom:1px solid var(--line-soft);padding:4px 6px">最后访问</th></tr>';
+            j.byIp.forEach(function(r){ h+='<tr><td style="padding:4px 6px;word-break:break-all">'+esc(r.ip)+'</td><td style="padding:4px 6px">'+r.visits+'</td><td style="padding:4px 6px;word-break:break-all">'+r.pages.map(esc).join('<br>')+'</td><td style="padding:4px 6px">'+esc(r.last)+'</td></tr>'; });
+            h+='</table>';
+            h+='<p style="margin:0 0 4px;font-weight:700;font-size:14px">按页面</p>';
+            h+='<table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:12px"><tr><th style="text-align:left;border-bottom:1px solid var(--line-soft);padding:4px 6px">页面</th><th style="text-align:left;border-bottom:1px solid var(--line-soft);padding:4px 6px">次数</th></tr>';
+            j.byPage.forEach(function(r){ h+='<tr><td style="padding:4px 6px;word-break:break-all">'+esc(r.path)+'</td><td style="padding:4px 6px">'+r.count+'</td></tr>'; });
+            h+='</table>';
+            h+='<p style="margin:0 0 4px;font-weight:700;font-size:14px">最近访问</p>';
+            h+='<table style="width:100%;border-collapse:collapse;font-size:13px"><tr><th style="text-align:left;border-bottom:1px solid var(--line-soft);padding:4px 6px">时间</th><th style="text-align:left;border-bottom:1px solid var(--line-soft);padding:4px 6px">IP</th><th style="text-align:left;border-bottom:1px solid var(--line-soft);padding:4px 6px">页面</th></tr>';
+            j.recent.forEach(function(r){ h+='<tr><td style="padding:4px 6px">'+esc(r.time)+'</td><td style="padding:4px 6px;word-break:break-all">'+esc(r.ip)+'</td><td style="padding:4px 6px;word-break:break-all">'+esc(r.path)+'</td></tr>'; });
+            h+='</table>';
+            body.innerHTML=h;
+          }).catch(function(){});
+        }
+        function showBox(){ if(login) login.style.display='none'; if(box) box.style.display=''; if(stats) stats.style.display=''; loadStats(); }
+        function showLogin(){ if(box) box.style.display='none'; if(stats) stats.style.display='none'; if(login) login.style.display=''; }
+        var tok=sessionStorage.getItem('iorzn-admin-token')||'';
+        if(tok){
+          fetch('/api/admin-check?token='+encodeURIComponent(tok)).then(function(r){return r.json();}).then(function(j){
+            if(j.ok){ showBox(); } else { sessionStorage.removeItem('iorzn-admin-token'); document.documentElement.classList.remove('is-admin'); try{render();}catch(e){} showLogin(); }
+          }).catch(showLogin);
+        } else { showLogin(); }
+        var btn=document.getElementById('btn-admin-login'), pw=document.getElementById('admin-pw'), err=document.getElementById('admin-err');
+        function doLogin(){
+          if(!pw||!pw.value) return;
+          if(err) err.style.display='none';
+          fetch('/api/admin-login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw.value})}).then(function(r){return r.json();}).then(function(j){
+            if(j.ok&&j.token){ sessionStorage.setItem('iorzn-admin-token',j.token); pw.value=''; document.documentElement.classList.add('is-admin'); try{render();}catch(e){} showBox(); }
+            else if(err){ err.style.display=''; }
+          }).catch(function(){ if(err) err.style.display=''; });
+        }
+        if(btn) btn.addEventListener('click',doLogin);
+        if(pw) pw.addEventListener('keydown',function(e){ if(e.key==='Enter') doLogin(); });
+      })();
+    </script>
+
+<script>
+      /* ============ Teyir 风格附加逻辑（2026-11-16）============ */
+      (function () {
+        /* 深色模式 */
+        var rootEl = document.documentElement;
+        var savedTheme = null;
+        try { savedTheme = localStorage.getItem("tg-theme"); } catch (e) {}
+        if (savedTheme === "dark") rootEl.setAttribute("data-theme", "dark");
+        function syncThemeBtn() {
+          var b = document.getElementById("theme-toggle");
+          if (b) b.textContent = rootEl.getAttribute("data-theme") === "dark" ? "☀️" : "🌙";
+        }
+        syncThemeBtn();
+        var tb = document.getElementById("theme-toggle");
+        if (tb) tb.addEventListener("click", function () {
+          var dark = rootEl.getAttribute("data-theme") === "dark";
+          if (dark) rootEl.removeAttribute("data-theme"); else rootEl.setAttribute("data-theme", "dark");
+          try { localStorage.setItem("tg-theme", dark ? "light" : "dark"); } catch (e) {}
+          syncThemeBtn();
+        });
+
+        /* 顶栏登录 → 管理员登录 */
+        var tl = document.getElementById("btn-top-login");
+        if (tl) tl.addEventListener("click", function () { location.hash = "#admin"; location.reload(); });
+
+        /* 顶栏搜索 → 博客搜索 */
+        var ts = document.getElementById("top-search");
+        if (ts) ts.addEventListener("input", function () {
+          ui.search.blog = this.value.trim();
+          var sb = document.getElementById("search-blog");
+          if (sb) sb.value = this.value;
+          if (ui.view !== "blog") show("blog"); else renderList("blog");
+        });
+
+        /* 侧边栏：分类 + 标签 */
+        function sideCatHtml(lab, num, goto, status) {
+          return '<button type="button" class="side-cat" data-goto="' + goto + '"' + (status ? ' data-status="' + status + '"' : "") + ">" + esc(lab) + '<span class="cnt">' + num + "</span></button>";
+        }
+        function renderSidebar() {
+          var doing = store.plans.filter(function (p) { return p.status === "doing"; }).length;
+          var done = store.plans.filter(function (p) { return p.status === "done"; }).length;
+          var cats = $("side-cats");
+          if (cats) {
+            cats.innerHTML =
+              sideCatHtml("博客文章", store.posts.length, "blog") +
+              sideCatHtml("心得记录", store.notes.length, "notes") +
+              sideCatHtml("进行中的计划", doing, "plans", "doing") +
+              sideCatHtml("已完成的计划", done, "plans", "done") +
+              sideCatHtml("留言", (store.comments || []).length, "guestbook");
+          }
+          var tagsBox = $("side-tags");
+          if (tagsBox) {
+            var counts = {};
+            store.posts.forEach(function (it) { (it.tags || []).forEach(function (t) { counts[t] = (counts[t] || 0) + 1; }); });
+            var tags = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).slice(0, 12);
+            tagsBox.innerHTML = tags.length
+              ? tags.map(function (t) { return '<button type="button" class="side-tag" data-side-tag="' + esc(t) + '">#' + esc(t) + " (" + counts[t] + ")</button>"; }).join("")
+              : '<p class="side-empty">还没有标签。</p>';
+          }
+        }
+        document.addEventListener("click", function (ev) {
+          var st = ev.target.closest("[data-side-tag]");
+          if (st) { ui.tagFilter.blog = st.getAttribute("data-side-tag"); show("blog"); }
+        });
+        var _render = render;
+        render = function () { _render(); renderSidebar(); };
+        renderSidebar();
+      })();
+    </script>
+      <script src="/blog-assets/blog-fx.js?v=20261213k" defer></script>
+    <script src="/blog-assets/dafeiyu-widget.js?v=20261213za" defer></script>
+  </body>
+</html>

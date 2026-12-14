@@ -1,0 +1,16 @@
+# secrets — never commit
+admin.hash
+local.key
+.env
+*.key
+*.pem
+__pycache__/
+# generated / runtime data
+data.json
+deals.json
+nodes.txt
+nodes-list.txt
+nodes-meta.json
+search-log.jsonl
+*.bak
+*.bak-*

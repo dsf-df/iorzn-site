@@ -1,0 +1,37 @@
+/* lic.css — Open-Source License Picker 改版 v20261213a */
+:root{--iz-a:#3b82f6;--iz-b:#8b5cf6;--iz-c:#06b6d4;--iz-pa:59,130,246;--lic-glass:rgba(255,255,255,.72)}
+:root[data-theme="dark"]{
+  --bg:#0a0d14;--surface:#121722;--surface-subtle:#171d2a;--border:rgba(255,255,255,.08);--border-strong:rgba(255,255,255,.16);
+  --text-primary:#e8edf6;--text-secondary:#a6b0c3;--text-muted:#8691a6;
+  --accent:#60a5fa;--accent-hover:#93c5fd;--accent-soft:rgba(96,165,250,.12);--accent-border:rgba(96,165,250,.45);
+  --allows-bg:rgba(34,197,94,.08);--allows-border:rgba(34,197,94,.28);--allows-text:#86efac;--allows-icon:#4ade80;
+  --requires-bg:rgba(14,165,233,.08);--requires-border:rgba(14,165,233,.3);--requires-text:#7dd3fc;--requires-icon:#38bdf8;
+  --forbids-bg:rgba(239,68,68,.08);--forbids-border:rgba(239,68,68,.3);--forbids-text:#fca5a5;--forbids-icon:#f87171;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);--shadow-md:0 10px 28px -14px rgba(0,0,0,.8);--shadow-selected:0 10px 28px -12px rgba(96,165,250,.45),0 0 0 2px var(--accent);--lic-glass:rgba(14,18,28,.66)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a0d14;--surface:#121722;--surface-subtle:#171d2a;--border:rgba(255,255,255,.08);--border-strong:rgba(255,255,255,.16);
+  --text-primary:#e8edf6;--text-secondary:#a6b0c3;--text-muted:#8691a6;
+  --accent:#60a5fa;--accent-hover:#93c5fd;--accent-soft:rgba(96,165,250,.12);--accent-border:rgba(96,165,250,.45);
+  --allows-bg:rgba(34,197,94,.08);--allows-border:rgba(34,197,94,.28);--allows-text:#86efac;--allows-icon:#4ade80;
+  --requires-bg:rgba(14,165,233,.08);--requires-border:rgba(14,165,233,.3);--requires-text:#7dd3fc;--requires-icon:#38bdf8;
+  --forbids-bg:rgba(239,68,68,.08);--forbids-border:rgba(239,68,68,.3);--forbids-text:#fca5a5;--forbids-icon:#f87171;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);--shadow-md:0 10px 28px -14px rgba(0,0,0,.8);--shadow-selected:0 10px 28px -12px rgba(96,165,250,.45),0 0 0 2px var(--accent);--lic-glass:rgba(14,18,28,.66)}}
+html.iz-theming *{transition:background-color .35s ease,border-color .35s ease,color .25s ease!important}
+body{background:var(--bg)!important}
+.app{padding-top:40px}
+.header .eyebrow{background:linear-gradient(135deg,rgba(59,130,246,.12),rgba(139,92,246,.12))!important;border:1px solid rgba(59,130,246,.25)!important;color:var(--accent)!important;border-radius:999px!important}
+.header h1{font-size:clamp(2rem,5vw,3rem)!important;letter-spacing:-.035em!important;background:linear-gradient(92deg,var(--text-primary) 0%,var(--text-primary) 40%,#3b82f6 75%,#8b5cf6 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;padding-bottom:4px}
+.search-input{border-radius:16px!important;background:var(--surface)!important;color:var(--text-primary)!important;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 24px -16px rgba(30,60,140,.35)!important;transition:border-color .2s,box-shadow .25s!important}
+.search-input:focus{box-shadow:0 0 0 4px rgba(59,130,246,.16),0 12px 28px -16px rgba(30,60,140,.45)!important}
+.license-card{border-radius:18px!important;background:var(--surface)!important;transition:transform .35s var(--iz-ease),box-shadow .35s var(--iz-ease),border-color .3s!important;overflow:hidden}
+.license-card:hover{transform:translateY(-4px)!important;box-shadow:0 2px 6px rgba(0,0,0,.05),0 26px 46px -24px rgba(30,60,140,.45)!important}
+.license-card.is-selected{background:linear-gradient(180deg,var(--accent-soft),var(--surface) 70%)!important}
+.license-id,.detail-badge{border-radius:8px!important}
+.detail-panel{border-radius:24px!important;background:var(--surface)!important;box-shadow:0 2px 6px rgba(0,0,0,.04),0 30px 60px -32px rgba(30,60,140,.4)!important;overflow:hidden}
+.detail-header{background:linear-gradient(180deg,var(--surface),var(--surface-subtle))!important}
+.copy-btn{border-radius:14px!important;background:linear-gradient(135deg,#3b82f6,#6366f1)!important;box-shadow:0 12px 24px -12px rgba(59,130,246,.85)!important;transition:transform .25s var(--iz-ease),filter .2s!important}
+.copy-btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.summary-column{border-radius:16px!important;overflow:hidden;transition:transform .3s var(--iz-ease)}
+.summary-column:hover{transform:translateY(-2px)}
+.license-text-pre{border-radius:14px!important;background:var(--surface-subtle)!important;color:var(--text-primary)!important}
+.reset-btn{border-radius:12px!important}

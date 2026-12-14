@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" type="image/png" href="nav-favicon.png?v=green2" />
+<title>AI福利社</title>
+<meta name="description" content="AI 工具导航 + 今日羊毛 + 免费节点订阅 + eSIM / 付款 / 注册指南，每天自动更新的 AI 福利活动合集。">
+<style>
+  :root{
+    --bg:#eef2ec; --surface:#ffffff; --surface2:#e8efe9; --ink:#141a16; --muted:#4d5a50;
+    --line:#cfdccf; --accent:#0a6b3f; --accent2:#e9a426; --accent-soft:#dff2e6;
+    --accent-ink:#ffffff; --warn-bg:#fff6dd; --warn-line:#e8cf9f; --warn-ink:#7a5410;
+    --chip:#e6f3ea; --chip-ink:#0a6b3f; --free:#0a6b3f; --paid:#8a5f00;
+    --hero:#0b3524; --hero-ink:#ffffff; --hero-muted:#c8ddd0;
+    --shadow:0 6px 24px rgba(11,53,36,.10),0 1px 3px rgba(11,53,36,.08);
+    --shadow-lg:0 14px 36px rgba(11,53,36,.16);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e120f; --surface:#1a201b; --surface2:#232a24; --ink:#f0f4ef; --muted:#a9b8ab;
+      --line:#2f3a30; --accent:#4ade80; --accent2:#f5c542; --accent-soft:#1e3527;
+      --accent-ink:#08130c; --warn-bg:#2b2415; --warn-line:#57471f; --warn-ink:#e8c97a;
+      --chip:#1e3527; --chip-ink:#8be0aa; --free:#8be0aa; --paid:#f5c542;
+      --hero:#0f2e1f; --hero-ink:#ffffff; --hero-muted:#b7d6c0;
+      --shadow:0 6px 24px rgba(0,0,0,.35); --shadow-lg:0 14px 36px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px 64px}
+
+  /* —— Hero：深绿横幅，一眼抓住 —— */
+  header{margin:16px 0 0;background:var(--hero);color:var(--hero-ink);border-radius:22px;padding:14px 22px 14px;position:relative;overflow:hidden;box-shadow:var(--shadow-lg)}
+  header::after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:var(--accent2);opacity:.18;pointer-events:none;z-index:0}
+  header::before{content:"";position:absolute;right:90px;bottom:-110px;width:190px;height:190px;border-radius:50%;border:28px solid rgba(255,255,255,.07);pointer-events:none;z-index:0}
+  .hero-badge{display:inline-flex;align-items:center;gap:7px;background:var(--accent2);color:#1a1400;font-size:12.5px;font-weight:800;letter-spacing:.04em;padding:5px 12px;border-radius:999px;position:relative;z-index:2}
+  .hero-badge svg{width:14px;height:14px;flex:none}
+  h1{font-size:clamp(24px,4vw,30px);line-height:1.15;margin:8px 0 6px;font-weight:900;letter-spacing:-.02em;position:relative;z-index:1;max-width:640px}
+  h1 .hl{color:var(--accent2)}
+  .lead{color:var(--hero-muted);font-size:14.5px;margin:0;max-width:620px;position:relative;z-index:1;line-height:1.55}
+  .lead b{color:#fff}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;position:relative;z-index:2}
+  .hstat{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:13.5px;font-weight:700;padding:6px 12px;border-radius:999px;text-decoration:none;display:inline-flex;align-items:center;gap:7px;cursor:pointer;pointer-events:auto;line-height:1.3;transition:background .15s ease,border-color .15s ease,transform .15s ease}
+  .hstat svg{width:15px;height:15px;flex:none;color:var(--accent2)}
+  .hstat b{color:var(--accent2);font-size:15px}
+  .hstat:hover,.hstat:focus-visible{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.5);transform:translateY(-1px)}
+  .hstat:active{transform:translateY(0)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;position:relative;z-index:2}
+  .cta-main{background:var(--accent2);color:#1a1400 !important;font-weight:800;font-size:15px;padding:9px 16px;border-radius:12px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;cursor:pointer;pointer-events:auto;position:relative;transition:filter .15s ease,transform .15s ease}
+  .cta-ghost{background:rgba(255,255,255,.06);color:#fff !important;border:1.5px solid rgba(255,255,255,.45);font-weight:700;font-size:15px;padding:9px 16px;border-radius:12px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;cursor:pointer;pointer-events:auto;position:relative;transition:background .15s ease,border-color .15s ease,transform .15s ease}
+  .cta-main svg,.cta-ghost svg{width:16px;height:16px;flex:none}
+  .cta-main:hover,.cta-ghost:hover{transform:translateY(-1px)}
+  .cta-main:hover{filter:brightness(1.06)}
+  .cta-ghost:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.75)}
+  .cta-main:focus-visible,.cta-ghost:focus-visible,.hstat:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .meta-line{margin-top:10px;font-size:12.5px;color:var(--hero-muted);position:relative;z-index:1}
+  section[id],main[id],.sec-title[id]{scroll-margin-top:184px}
+  @media (max-width:680px){section[id],main[id],.sec-title[id]{scroll-margin-top:272px}}
+
+  /* 搜索 + 分类 */
+  .toolbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 10px}
+  .search-row{display:flex;gap:8px;align-items:stretch}
+  .search{flex:1 1 auto;min-width:0;width:auto;min-height:54px;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font-size:16px;padding:0 18px;outline:none;box-shadow:var(--shadow)}
+  .search-go{flex:none;min-height:54px;padding:0 20px;border:none;border-radius:14px;background:var(--accent);color:var(--accent-ink);font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:6px;box-shadow:var(--shadow);white-space:nowrap;transition:filter .15s ease,transform .15s ease}
+  .search-go svg{width:16px;height:16px;flex:none}
+  .search-go:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .search-go:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  @media (max-width:560px){.search-go{padding:0 15px}}
+  .search:focus{border-color:var(--accent)}
+  .search::placeholder{color:var(--muted)}
+  .cats{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .cat{min-height:42px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:7px;transition:border-color .15s ease,background .15s ease,color .15s ease}
+  .cat svg{width:15px;height:15px;flex:none}
+  .cat:hover{border-color:var(--accent);color:var(--accent)}
+  .cat[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:800;box-shadow:0 4px 14px rgba(10,107,63,.30)}
+  .cat[aria-pressed="true"]:hover{color:var(--accent-ink)}
+  .count{font-size:13px;color:var(--muted);margin-top:8px;min-height:18px;font-weight:600}
+
+  /* 通用流程 */
+  .flow{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:14px 0 6px;box-shadow:var(--shadow)}
+  .flow h2{font-size:18px;margin:0 0 4px;font-weight:800}
+  .flow p.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;list-style:none;margin:0;padding:0;counter-reset:st}
+  .steps li{background:var(--surface2);border-radius:12px;padding:12px}
+  .steps b{display:block;font-size:15px;margin-bottom:4px}
+  .steps b::before{counter-increment:st;content:counter(st);display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:13px;font-weight:800;margin-right:8px;vertical-align:2px}
+  .steps span{font-size:13.5px;color:var(--muted);display:block}
+
+  /* 免绑卡专区 */
+  .nocard{margin:18px 0 8px;background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg)}
+  .nocard-head{background:var(--accent-soft);padding:16px 18px 12px;border-bottom:1px solid var(--line)}
+  .nocard-head .kicker{display:inline-block;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:800;letter-spacing:.05em;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+  .nocard-head h2{margin:0;font-size:19px;line-height:1.3;font-weight:900}
+  .nocard-head p{margin:6px 0 0;color:var(--muted);font-size:14.5px;max-width:760px}
+  .nocard-head p b{color:var(--ink)}
+  .nocard-body{padding:14px 18px 16px}
+  .nocard-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media (max-width:860px){.nocard-grid{grid-template-columns:1fr}}
+  .nocard-col{background:var(--surface2);border-radius:12px;padding:12px 14px}
+  .nocard-col h3{margin:0 0 8px;font-size:15.5px;display:flex;align-items:center;gap:8px}
+  .nocard-col h3 .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+  .nocard-col.caution h3 .dot{background:var(--accent2)}
+  .nocard-col.nofree h3 .dot{background:#c0392b}
+  .nocard-col ul{margin:0;padding-left:19px;font-size:13.5px;display:grid;gap:6px}
+  .nocard-col li::marker{color:var(--accent);font-weight:700}
+  .nocard-col p{margin:8px 0 0;font-size:13px;color:var(--muted)}
+  .nocard-how{margin-top:16px}
+  .nocard-how h3{margin:0 0 8px;font-size:15.5px}
+  .nocard-how ol{margin:0;padding-left:20px;font-size:14px;display:grid;gap:6px}
+  .nocard-how li::marker{color:var(--accent);font-weight:700}
+  @media (max-width:560px){.nocard-body,.nocard-head{padding-left:16px;padding-right:16px}}
+
+  /* Meta 绑定登录 — 新增重点区块 */
+  .meta-bind{margin:18px 0 8px;background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg)}
+  .meta-bind-head{background:var(--accent-soft);padding:20px 22px 16px;border-bottom:1px solid var(--line)}
+  .meta-bind-head .kicker{display:inline-block;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:800;letter-spacing:.05em;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+  .meta-bind-head h2{margin:0;font-size:21px;line-height:1.3;font-weight:900}
+  .meta-bind-head p{margin:6px 0 0;color:var(--muted);font-size:14.5px;max-width:720px}
+  .meta-bind-body{padding:18px 22px 20px}
+  .meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:680px){.meta-grid{grid-template-columns:1fr}}
+  .meta-col h3{margin:0 0 8px;font-size:15.5px}
+  .meta-col ol,.meta-col ul{margin:0;padding-left:20px;font-size:14px;display:grid;gap:6px}
+  .meta-col li::marker{color:var(--accent);font-weight:700}
+  .meta-note{margin-top:14px;background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--ink)}
+  .meta-note b{color:var(--warn-ink)}
+  .meta-brands{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .mbrand{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:13.5px;padding:7px 13px;border-radius:999px;color:#fff;text-decoration:none;cursor:pointer;transition:filter .15s ease,transform .15s ease}
+  a.mbrand:hover{filter:brightness(1.12);transform:translateY(-1px)}
+  a.mbrand:active{transform:translateY(0)}
+  a.mbrand:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .mbrand svg{width:15px;height:15px;flex:none}
+  .mbrand .g-badge{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:#fff;color:#4285f4;font-size:12px;font-weight:900;line-height:1}
+  .mbrand.fb{background:#1877f2}.mbrand.ig{background:#c13584}.mbrand.muse{background:#23272e}
+  .mbrand.gp{background:#01875f}.mbrand.gg{background:#4285f4}
+  .claude-bind{border-color:#c96442}
+  .claude-bind .meta-bind-head{background:#fdf0ea}
+  @media (prefers-color-scheme: dark){.claude-bind .meta-bind-head{background:#33231d}}
+  .claude-bind .meta-bind-head .kicker{background:#c96442;color:#fff}
+  .claude-bind .meta-col li::marker{color:#c96442}
+
+  /* Muse 邀请码 */
+  .invite-box{margin:0 0 18px;background:var(--accent-soft);border:1.5px dashed var(--accent);border-radius:14px;padding:16px 16px 14px}
+  .invite-box-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .invite-box-head h3{margin:0;font-size:16px;font-weight:900}
+  .invite-box-head .invite-badge{background:var(--accent);color:var(--accent-ink);font-size:11.5px;font-weight:800;letter-spacing:.04em;padding:3px 9px;border-radius:999px}
+  .invite-box p{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+  .invite-box p b{color:var(--ink)}
+  .invite-codes{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .invite-code{flex:1 1 220px;display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 10px 10px 16px;box-shadow:var(--shadow)}
+  .invite-code code{flex:1;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:22px;font-weight:800;letter-spacing:.14em;color:var(--ink);overflow-wrap:anywhere}
+  .invite-copy{flex:none;min-height:40px;padding:8px 14px;border:none;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-size:13.5px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap;transition:filter .15s ease}
+  .invite-copy:hover{filter:brightness(1.08)}
+  .invite-copy:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .invite-copy.copied{background:#14532d}
+  @media (prefers-color-scheme: dark){.invite-copy.copied{background:#166534}}
+
+  /* 官方免费专区 */
+  .deals{margin:18px 0 8px}
+  .deals-head h2{margin:0;font-size:22px;font-weight:900;display:flex;align-items:center;gap:10px}
+  .deals-head h2::before{content:"";flex:none;width:6px;height:24px;border-radius:3px;background:var(--accent2)}
+  .deals-head p{margin:6px 0 0;color:var(--muted);font-size:14.5px}
+  .deal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+  @media (max-width:760px){.deal-grid{grid-template-columns:1fr}}
+  .deal{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px}
+  .deal::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--accent)}
+  .deal.gpt::before{background:#10a37f}
+  .deal .deal-badge{align-self:flex-start;background:#fdf0d3;color:#7a5410;font-size:12.5px;font-weight:800;padding:4px 11px;border-radius:999px}
+  @media (prefers-color-scheme: dark){.deal .deal-badge{background:#3a2f10;color:#f5c542}}
+  .deal h3{margin:0;font-size:19px;line-height:1.35}
+  .deal h3 small{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:2px}
+  .deal h4{margin:6px 0 0;font-size:14.5px}
+  .deal ul,.deal ol{margin:0;padding-left:20px;font-size:14px;display:grid;gap:5px}
+  .deal li::marker{color:var(--accent);font-weight:700}
+  .deal .fine{font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px;margin-top:auto}
+  .deal .btn{align-self:flex-start}
+
+  /* 分区标题 */
+  .sec-title{font-size:19px;font-weight:900;margin:22px 0 4px;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
+  .sec-title::before{content:"";flex:none;width:6px;height:20px;border-radius:3px;background:var(--accent2)}
+  .sec-title small{font-size:13px;color:var(--muted);font-weight:400}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:10px;align-items:start}
+
+  /* 工具卡片 */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--accent2);opacity:.85}
+  .card-head{display:flex;gap:12px;align-items:flex-start}
+  .avatar{flex:none;width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+  .card h3{margin:0;font-size:16px;line-height:1.3}
+  .card h3 a{color:var(--ink);text-decoration:none}
+  .card h3 a:hover{color:var(--accent);text-decoration:underline}
+  .domain{font-size:12.5px;color:var(--muted)}
+  .desc{font-size:13.5px;color:var(--muted);margin:0}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--chip-ink);font-weight:700;display:inline-flex;align-items:center;gap:5px;line-height:1.35}
+  .tag svg{width:12px;height:12px;flex:none}
+  .tag.free{background:#e6f6ec;color:var(--free)}
+  .tag.paid{background:#fdf0d3;color:var(--paid)}
+  @media (prefers-color-scheme: dark){.tag.paid{background:#3a2f10}}
+  .rows{display:grid;font-size:13px;gap:5px;border-top:1px dashed var(--line);padding-top:8px}
+  .btn-more{background:transparent;color:var(--muted);border-color:var(--line)}
+  .card.compact .desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .card.compact .rows{display:none}
+  .rows div{display:flex;gap:8px}
+  .rows dt{flex:none;width:64px;color:var(--muted);font-weight:600}
+  .rows dd{margin:0;flex:1;min-width:0;overflow-wrap:anywhere}
+  .actions{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+  .btn{min-height:36px;display:inline-flex;align-items:center;padding:7px 14px;border-radius:11px;font-size:13.5px;font-weight:800;text-decoration:none;cursor:pointer;font-family:inherit;border:1.5px solid transparent}
+  .btn-go{background:var(--accent);color:var(--accent-ink);box-shadow:0 4px 12px rgba(10,107,63,.28)}
+  .btn-step{background:transparent;color:var(--accent);border-color:var(--accent)}
+  .howto{display:none;font-size:13.5px;background:var(--surface2);border-radius:12px;padding:10px 12px}
+  .howto.open{display:block}
+  .howto ol{margin:0;padding-left:20px;display:grid;gap:4px}
+  .howto .tip{margin-top:8px;color:var(--muted)}
+  .empty{display:none;text-align:center;color:var(--muted);padding:36px 0;font-size:15px}
+  .empty.show{display:block}
+
+  /* 付款区 */
+  .pay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
+  .pay-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+  .pay-card h3{margin:0 0 6px;font-size:16px}
+  .pay-card p{margin:0;font-size:14px;color:var(--muted)}
+  .pay-card .rate{display:inline-block;font-size:12.5px;font-weight:800;margin-bottom:8px;padding:3px 10px;border-radius:999px;background:var(--surface2)}
+  .ok{color:var(--free)} .mid{color:var(--paid)} .bad{color:#c0392b}
+  @media (prefers-color-scheme: dark){.bad{color:#f0927f}}
+  .warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--radius);padding:14px 16px;margin-top:12px}
+  .warn h3{margin:0 0 8px;font-size:16px;color:var(--warn-ink)}
+  .warn ul{margin:0;padding-left:20px;font-size:14px;display:grid;gap:5px}
+  .prep{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+  .prep li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 12px 11px 40px;position:relative;font-size:14px;box-shadow:var(--shadow)}
+  .prep li::before{content:"";position:absolute;left:15px;top:14px;width:17px;height:17px;border:2.5px solid var(--accent);border-radius:5px;background:var(--accent-soft)}
+  .prep li b{display:block;font-size:15px}
+  .prep li span{color:var(--muted);font-size:13.5px}
+  footer{margin-top:30px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--muted)}
+  @media (max-width:560px){ .grid{grid-template-columns:1fr} .rows dt{width:58px} header{padding:18px 16px 14px;border-radius:18px} .meta-bind-body,.meta-bind-head{padding-left:16px;padding-right:16px} }
+  @media (prefers-reduced-motion: no-preference){ .card{transition:transform .15s ease,box-shadow .15s ease} .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)} }
+</style>
+<script>try{var t=localStorage.getItem("iz-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><link rel="stylesheet" href="/ui/iorzn-ui.css?v=20261213c">
+<link rel="stylesheet" href="/ui/fuli.css?v=20261213c">
+
+<!-- OG / Twitter Card 20261213 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI福利社">
+<meta property="og:title" content="AI福利社 · 每天更新最新 AI 活动福利">
+<meta property="og:description" content="AI 工具导航 + 今日羊毛 + 免费节点订阅 + eSIM / 付款 / 注册指南，每天自动更新的 AI 福利活动合集。">
+<meta property="og:url" content="https://iorzn.com/">
+<meta property="og:image" content="https://iorzn.com/ui/og/home.jpg?v=20261213c">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI福利社 · 每天更新最新 AI 活动福利">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI福利社 · 每天更新最新 AI 活动福利">
+<meta name="twitter:description" content="AI 工具导航 + 今日羊毛 + 免费节点订阅 + eSIM / 付款 / 注册指南，每天自动更新的 AI 福利活动合集。">
+<meta name="twitter:image" content="https://iorzn.com/ui/og/home.jpg?v=20261213c">
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="hero-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>每日更新 · 最新 AI 福利活动</span>
+    <h1>AI福利社 <span class="hl">每天更新最新活动福利</span></h1>
+    <div class="hero-stats" aria-label="快捷跳转">
+      <a class="hstat" href="#list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span><b>37</b> 个工具</span></a>
+      <a class="hstat" href="#daily-deals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span><b>今日福利</b> · 每天更新</span></a>
+      <a class="hstat" href="#daily-deals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><span><b>免费节点</b> · 每天更新</span></a>
+      <a class="hstat" href="https://iorzn.com/shop/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span><b>商店</b> · AI 代充</span></a>
+    </div>
+    <div class="hero-cta">
+      <a class="cta-main" href="#daily-deals">看今日福利<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="M6 14l6 6 6-6"/></svg></a>
+      <a class="cta-ghost" href="#list">开始找工具<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="M14 6l6 6-6 6"/></svg></a>
+      <a class="cta-ghost" href="https://blog.iorzn.com">博客 · 从零开始学习<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="M14 6l6 6-6 6"/></svg></a>
+      <a class="cta-ghost" href="https://iorzn.com/shop/">商店 · AI 代充<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="M14 6l6 6-6 6"/></svg></a>
+    </div>
+    <p class="meta-line">价格与政策以各官网为准</p>
+  </header>
+
+  <div class="toolbar" id="toolbar">
+    <div class="search-row">
+    <input class="search" id="search" type="search" placeholder="搜工具名或用途，如：视频、写代码、免费、API…" aria-label="搜索工具" enterkeyhint="search" />
+    <button class="search-go" id="searchGo" type="button" aria-label="搜索并跳到结果">搜索<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13"/><path d="M6 12l6 6 6-6"/></svg></button>
+    </div>
+    <div class="cats" id="cats" role="group" aria-label="按类别筛选">
+      <button class="cat" data-cat="all" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>全部</button>
+      <button class="cat" data-cat="chat" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/></svg>对话助手</button>
+      <button class="cat" data-cat="image" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5-9 9"/></svg>图像创作</button>
+      <button class="cat" data-cat="video" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3"/></svg>视频创作</button>
+      <button class="cat" data-cat="audio" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>音乐音频</button>
+      <button class="cat" data-cat="api" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6"/><path d="M16 6l6 6-6 6"/></svg>开发 API</button>
+      <button class="cat" data-cat="work" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>办公编程</button>
+      <button class="cat" data-cat="esim" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10.5 6.5h3M10.5 10.5h3M10.5 14.5h3"/></svg>eSIM 注册</button>
+      <button class="cat" data-cat="nodes" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>免费节点</button>
+    </div>
+    <p class="count" id="count"></p>
+  </div>
+
+  <div class="invite-box" aria-labelledby="muse-invite-t">
+    <div class="invite-box-head"><span class="invite-badge">站长分享</span><h3 id="muse-invite-t">我的 Muse 邀请码</h3></div>
+    <p>注册 / 登录 Muse 时如果页面让填邀请码，填下面任意一个即可；一个提示已用完或无效，就换另一个试。点右侧按钮可直接复制。</p>
+    <div class="invite-codes">
+      <div class="invite-code"><code>YOUR_INVITE_CODE_1</code><button class="invite-copy" type="button" data-copy="YOUR_INVITE_CODE_1" aria-label="复制邀请码 YOUR_INVITE_CODE_1">复制</button></div>
+      <div class="invite-code"><code>YOUR_INVITE_CODE_2</code><button class="invite-copy" type="button" data-copy="YOUR_INVITE_CODE_2" aria-label="复制邀请码 YOUR_INVITE_CODE_2">复制</button></div>
+    </div>
+  </div>
+
+  <section class="flow" id="daily-deals" aria-labelledby="deals-t">
+    <style>#daily-deals details[open]{grid-column:1/-1}#daily-deals details summary::-webkit-details-marker{display:none}#daily-deals details summary{list-style:none}#daily-deals details summary .arr{display:inline-block;transition:transform .2s}#daily-deals details[open] summary .arr{transform:rotate(180deg)}</style>
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <h2 class="sec-title" id="deals-t" style="margin:0">📰 今日福利 <small id="dealsDate" style="font-weight:400;color:var(--muted)"></small></h2>
+      <a href="/deals/" style="font-weight:800;white-space:nowrap">往期汇总 →</a>
+    </div>
+    <p class="sub">每天自动更新：AI 打折、eSIM、银行卡、VPS、免费活动 + 每日免费节点订阅。今日羊毛直接展示，其他分类默认折叠，点开查看；详细内容每天更新在汇总子文件里。</p>
+    <p style="margin:0 0 10px"><a id="dealsArchiveLink" href="#" style="font-weight:800">查看今日完整汇总 →</a></p>
+    <div id="dealsList"><p style="color:#888">福利加载中…</p></div>
+    <div style="margin-top:14px">
+      <h3 style="font-size:16px;margin:0 0 6px">📡 免费节点订阅（复制到客户端导入，每天自动更新）</h3>
+      <p style="margin:4px 0;font-size:13px;color:var(--muted)">通用订阅（小火箭 / v2rayN / v2rayNG）：</p>
+      <div style="display:flex;gap:6px;align-items:center"><code id="subV" style="flex:1;overflow:auto;white-space:nowrap;background:#f4f6f4;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px">https://ghfast.top/https://raw.githubusercontent.com/free18/v2ray/refs/heads/main/v.txt</code><button onclick="copySub('subV')" style="padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer">复制</button></div>
+      <p style="margin:10px 0 4px;font-size:13px;color:var(--muted)">Clash 订阅（Clash Verge / Meta）：</p>
+      <div style="display:flex;gap:6px;align-items:center"><code id="subC" style="flex:1;overflow:auto;white-space:nowrap;background:#f4f6f4;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px">https://ghfast.top/https://raw.githubusercontent.com/free18/v2ray/refs/heads/main/c.yaml</code><button onclick="copySub('subC')" style="padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer">复制</button></div>
+      <p style="margin:10px 0 4px;font-size:13px;color:var(--muted)">本站自爬订阅（每天更新，和导航站免费节点卡片同一个源）：</p>
+      <div style="display:flex;gap:6px;align-items:center"><code id="subN" style="flex:1;overflow:auto;white-space:nowrap;background:#f4f6f4;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px">https://example.com/nodes.txt</code><button onclick="copySub('subN')" style="padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer">复制</button></div>
+      <p style="margin:8px 0 0;font-size:12.5px;color:var(--muted)">导入客户端一次，以后每天自动拉取最新节点，无需重复操作。免费节点不稳定，别拿它登录重要账号。</p>
+    </div>
+  </section>
+
+  <main id="list"></main>
+  <p class="empty" id="empty">没有找到匹配的工具，换个关键词试试。</p>
+
+  <section class="flow" aria-labelledby="pay-t">
+    <h2 class="sec-title" id="pay-t">付款方式对照</h2>
+    <p class="sub">只用免费版的可以跳过这节；要升级付费再看——卡选错了钱扣了也开不了通。</p>
+    <a href="/guides/pay.html" style="font-weight:800">查看详情 →</a>
+  </section>
+
+  <section class="flow" aria-labelledby="prep">
+    <h2 class="sec-title" id="prep">申请前准备清单</h2>
+    <p class="sub">申请前先备齐：长期邮箱、海外手机号（按需）、已验证的 Meta 账号、实体 Visa / Mastercard、稳定网络和密码管理器。</p>
+    <a href="/guides/prep.html" style="font-weight:800">查看详情 →</a>
+  </section>
+
+  <footer>
+    本页为导航与操作指引，不代注册、不代付。所有价格、免费额度与注册政策以各工具官网实时页面为准；付费前请先用免费版确认可用，再决定订阅。
+  </footer>
+</div>
+
+<script>
+  function copySub(id){
+    var v=document.getElementById(id).textContent.trim();
+    if(navigator.clipboard){navigator.clipboard.writeText(v).then(function(){alert('订阅链接已复制');});}
+    else{var ta=document.createElement('textarea');ta.value=v;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);alert('订阅链接已复制');}
+  }
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function catSection(title, items, inner, compact){
+    if(!items||!items.length)return '';
+    return '<details style="border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:'+(compact?'0':'10px 0')+';background:var(--surface)"><summary style="cursor:pointer;font-weight:800;font-size:16px">'+title+' <span style="color:var(--muted);font-weight:400">（'+items.length+'）</span><span class="arr" style="float:right;color:var(--muted)">▾</span></summary><div style="margin-top:8px">'+inner+'</div></details>';
+  }
+  (function loadDeals(){
+    var box=document.getElementById('dealsList');
+    if(!box)return;
+    fetch('/deals.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+      var dateEl=document.getElementById('dealsDate');
+      if(dateEl&&d.date)dateEl.textContent='· '+d.date+' 更新';
+      var al=document.getElementById('dealsArchiveLink');
+      if(al&&d.date)al.href='/deals/'+d.date+'.html';
+      var html='';
+      var daily=d.daily||[];
+      if(daily.length){
+        var inner='';
+        daily.forEach(function(x){
+          var dl=x.url||'';
+          inner+='<article style="border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;background:var(--surface);box-shadow:var(--shadow)">'
+            +'<h3 style="margin:0;font-size:16px;line-height:1.45">'+(dl?'<a href="'+dl+'" target="_blank" rel="noopener" style="color:inherit">'+esc(x.title)+'</a>':esc(x.title))+'</h3>'
+            +((x.summary||x.desc)?'<p style="margin:8px 0 0;font-size:14px;line-height:1.65">'+esc(x.summary||x.desc)+'</p>':'')
+            +(x.how?'<p style="margin:8px 0 0;font-size:13.5px;line-height:1.6"><b>怎么薅：</b>'+esc(x.how)+'</p>':'')
+            +((x.validity||x.who)?'<p style="margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.6">'+(x.validity?'⏰ '+esc(x.validity):'')+(x.validity&&x.who?'　':'')+(x.who?'👥 '+esc(x.who):'')+'</p>':'')
+            +(dl?'<p style="margin:10px 0 0"><a href="'+dl+'" target="_blank" rel="noopener" style="display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:13.5px;padding:8px 16px;border-radius:999px;text-decoration:none">查看详情 →</a></p>':'')
+            +'</article>';
+        });
+        html+='<div style="border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;background:var(--surface)"><div style="font-weight:800;font-size:16px">📰 今日羊毛 <span style="color:var(--muted);font-weight:400">（'+daily.length+'）</span></div><div style="margin-top:8px">'+inner+'</div></div>';
+      }
+      function linkList(items){
+        var s='<ul style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px 20px;line-height:1.6;font-size:14px">';
+        items.forEach(function(x){s+='<li><a href="'+x.url+'" target="_blank" rel="noopener">'+esc(x.title)+'</a></li>';});
+        return s+'</ul>';
+      }
+      var cats=[];
+      cats.push(catSection('🤖 AI 打折',d.ai_deals||[],linkList(d.ai_deals||[]),true));
+      var esim=d.esim||[];
+      if(esim.length){
+        var ei='<ul style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px 20px;line-height:1.6;font-size:14px">';
+        esim.slice(0,15).forEach(function(x){ei+='<li><b>'+esc(x.provider)+'</b> <code style="background:#f4f6f4;border:1px solid var(--line);border-radius:6px;padding:1px 6px">'+esc(x.code)+'</code> '+esc(x.discount)+(x.note?' — <span style="color:var(--muted)">'+esc(x.note)+'</span>':'')+'</li>';});
+        cats.push(catSection('📱 eSIM 优惠码',esim,ei+'</ul>',true));
+      }
+      var pk=d.phone_keep||[];
+      if(pk.length){
+        var pi='';
+        pk.forEach(function(x){
+          pi+='<article style="border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;background:var(--surface)"><h3 style="margin:0;font-size:15px">'+(x.url?'<a href="'+x.url+'" target="_blank" rel="noopener">'+esc(x.provider)+'</a>':esc(x.provider))+' <span style="color:var(--muted);font-weight:400">'+esc(x.country||'')+' · '+esc(x.network||'')+'</span></h3>'
+            +'<p style="margin:8px 0 0;font-size:13.5px;line-height:1.7"><b>充值：</b>'+esc(x.recharge||'')+'<br><b>激活：</b>'+esc(x.activation||'')+'<br><b>保号：</b>'+esc(x.keep||'')+'<br><b>保号成本：</b>'+esc(x.keep_cost||'')+'<br><b>中国收短信：</b>'+esc(x.sms_china||'')+'<br><b>eSIM：</b>'+esc(x.esim||'')+'</p>'
+            +(x.note?'<p style="margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.6">'+esc(x.note)+'</p>':'')
+            +'</article>';
+        });
+        cats.push(catSection('📞 英国号码：充值 / 激活 / 保号',pk,pi,true));
+      }
+      cats.push(catSection('💳 海外银行卡',d.bank||[],linkList(d.bank||[]),true));
+      var vps=d.vps||[];
+      if(vps.length){
+        var vi='<ul style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px 20px;line-height:1.6;font-size:14px">';
+        vps.forEach(function(x){vi+='<li><a href="'+x.url+'" target="_blank" rel="noopener">'+esc(x.title)+'</a>'+(x.date?' <span style="color:var(--muted)">'+esc(x.date)+'</span>':'')+'</li>';});
+        cats.push(catSection('🖥️ VPS 优惠',vps,vi+'</ul>',true));
+      }
+      cats.push(catSection('🎁 免费活动',d.freebies||[],linkList(d.freebies||[]),true));
+      cats.push(catSection('🛒 美国黑五特惠',d.blackfriday||[],linkList(d.blackfriday||[]),true));
+      var sites=(d.sites||[]).filter(function(s){return s.status!=='offline';}).slice(0,8);
+      if(sites.length){
+        var si='<ul style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px 20px;line-height:1.6;font-size:14px">';
+        sites.forEach(function(s){si+='<li><a href="'+s.url+'" target="_blank" rel="noopener">'+esc(s.name)+'</a>'+(s.desc?' — <span style="color:var(--muted)">'+esc(s.desc)+'</span>':'')+'</li>';});
+        cats.push(catSection('🆓 免费额度站',sites,si+'</ul><p style="font-size:12.5px;color:var(--muted)">公益站随时可能失效，注册前先确认能用，别往里面充钱。</p>',true));
+      }
+      var coding=d.free_ai_coding||[];
+      if(coding.length){
+        var ci='<ul style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px 20px;line-height:1.6;font-size:14px">';
+        coding.forEach(function(x){ci+='<li><a href="'+x.url+'" target="_blank" rel="noopener">'+esc(x.name)+'</a>'+(x.desc?' — <span style="color:var(--muted)">'+esc(x.desc)+'</span>':'')+'</li>';});
+        cats.push(catSection('💻 免费 AI 编程',coding,ci+'</ul>',true));
+      }
+      var models=(d.free_models||[]).slice(0,10);
+      if(models.length){
+        cats.push(catSection('🆓 今日免费模型',models,'<p style="margin:0;font-size:14px;line-height:1.9">'+models.map(function(mm){return '<code style="background:#f4f6f4;border:1px solid var(--line);border-radius:6px;padding:1px 6px">'+esc(mm.id)+'</code>';}).join(' ')+'</p>',true));
+      }
+      cats.push(catSection('🌐 域名优惠',[{x:1}],'<p style="margin:0;font-size:14px;line-height:1.9"><a href="https://tld-list.com/" target="_blank" rel="noopener">TLD-List 域名比价</a> — 查 .com / .net / .org / .io / .ai 等 3500+ 后缀的最低注册价、续费价和优惠码，注册前先比价。</p>',true));
+      if(cats.length)html+='<div id="dealsCats" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;align-items:start;margin:10px 0">'+cats.join('')+'</div>';
+      if(!html)html='<p style="color:#888">今日福利还没更新，稍后再来。</p>';
+      box.innerHTML=html;
+    }).catch(function(){box.innerHTML='<p style="color:#888">福利加载失败，稍后再试。</p>';});
+  })();
+var TOOLS = [
+  /* ---------- 对话助手 ---------- */
+  {cat:"chat", name:"ChatGPT", en:"OpenAI", color:"#10a37f", domain:"chatgpt.com", url:"https://chatgpt.com",
+   desc:"最主流的对话 AI，写作、问答、代码、看图、生成图片都能做，付费版可用最新模型和 Sora 视频。新订阅用户留意官网升级页：官方活动期间可能显示 Plus 首月免费试用（以官网最新条款为准）。",
+   tags:[["免费版可用","free"],["官方活动时首月免费*","free"],["Plus $20/月","paid"]],
+   reg:"邮箱 / Google / Apple 账号", phone:"一般不需要", pay:"Visa · Mastercard · Amex（官网）",
+   steps:["打开 chatgpt.com，点 Sign up，用邮箱或 Google / Apple 账号注册","收邮件验证码、设密码，完成基础问卷即可用免费版","查首月免费：头像 → 升级套餐，看 Plus 是否显示首月 $0 / 免费试用，显示才有、没有即当前不符合官方资格","要升级：按升级页提示绑卡付款；试用结束未取消会自动续费，记得提前设提醒"],
+   tip:"首月免费不是长期固定优惠，只认 chatgpt.com 升级页和 OpenAI 官方通知，资格与时长以官网最新条款为准，不要用第三方兑换码或代充。虚拟卡、预付卡被拒概率高。详见上方「官方免费专区」。"},
+  {cat:"chat", name:"Claude", en:"Anthropic", color:"#c96442", domain:"claude.ai", url:"https://claude.ai",
+   desc:"长文写作、读文档、编程口碑很好，回答风格稳。安卓端可在美区 Google Play 下载官方 App，用已绑定的 Google 账号一键登录新号，省去单独的邮箱验证一步（详见上方 Claude 专区）。",
+   tags:[["免费版可用","free"],["Google 登录省邮箱验证*","free"],["Pro $20/月","paid"]],
+   reg:"邮箱 / Google 账号", phone:"新号可能仍要手机号验证", pay:"Visa · Mastercard · Amex",
+   steps:["网页端：打开 claude.ai，用邮箱或 Google 账号注册","安卓端（美区）：先对齐 Google 账号地区、Play 商店地区与网络 IP 所在地，在 Google Play 搜「Claude by Anthropic」下载官方 App","打开 App 点 Continue with Google，选已绑定的 Google 账号授权登录，省去邮箱验证码一步","若页面仍要求手机号验证，用本人长期使用的号码按提示完成；免费版直接可用，升级 Pro 在 Settings → Billing 里绑卡"],
+   tip:"Google 登录只能省邮箱验证，不保证免手机号验证：新号、换设备或 IP 地区不一致时 Anthropic 仍可能要求验证，这是正常风控。用接码平台号码注册，后续很容易被要求重新验证甚至封号。"},
+  {cat:"chat", name:"Gemini", en:"Google", color:"#1a73e8", domain:"gemini.google.com", url:"https://gemini.google.com",
+   desc:"谷歌的 AI 助手，和 Gmail、文档、搜索打通。已有 Google 账号就能直接用；在读学生通过官方学生验证，可免费使用一年 Google AI Pro（以官网最新条款为准）。",
+   tags:[["免费版可用","free"],["学生验证免费 1 年*","free"],["Advanced $19.99/月","paid"]],
+   reg:"Google 账号直接登录", phone:"不需要", pay:"Google One 订阅付款（卡 / Google Pay）",
+   steps:["打开 gemini.google.com，用 Google 账号登录即可使用","学生免费一年：打开 gemini.google/students，用个人 Google 账号登录，完成官方学生身份验证（SheerID），通过后在 Google One 领取页开通","要付费升级 Advanced：订阅 Google One AI Premium 方案，付款走 Google 账号里已绑定的支付方式"],
+   tip:"学生优惠仅限官方支持地区、年满 18 岁且在读符合资格院校的学生，资格与时长以官网最新条款为准；能不能用也取决于 Google 账号地区。详见上方「官方免费专区」。"},
+  {cat:"chat", name:"豆包", en:"字节跳动", color:"#325ab4", domain:"doubao.com", url:"https://www.doubao.com",
+   desc:"字节的免费 AI 助手，聊天、写作、画图、语音都有，App 端体验完整，适合日常轻量使用。",
+   tags:[["免费使用","free"],["国内可直连",""]],
+   reg:"手机号 / 抖音账号", phone:"国内手机号即可", pay:"免费为主",
+   steps:["打开 doubao.com 或下载豆包 App","用手机号验证码或抖音账号登录","直接开始对话或使用画图、写作功能"],
+   tip:"网页版和 App 共用一个账号，记录互通。"},
+  {cat:"chat", name:"Kimi", en:"月之暗面", color:"#111111", domain:"kimi.moonshot.cn", url:"https://kimi.moonshot.cn",
+   desc:"国产长文本助手，一次能读很长的文件和网页，适合读论文、合同、财报。手机号注册即用。",
+   tags:[["免费使用","free"],["国内可直连",""]],
+   reg:"手机号注册", phone:"国内手机号即可", pay:"免费为主，会员走微信 / 支付宝",
+   steps:["打开 kimi.moonshot.cn，点登录 / 注册","输入手机号收验证码登录","直接提问，或上传文件让它读完再问"],
+   tip:"读长文件前先把文件整理成 PDF 或 Word，识别更准。"},
+  {cat:"chat", name:"DeepSeek", en:"深度求索", color:"#4d6bfe", domain:"chat.deepseek.com", url:"https://chat.deepseek.com",
+   desc:"国产对话与推理模型，中文强、免费额度大方，写代码和做推理题常用。不需要海外卡和海外号码。",
+   tags:[["免费使用","free"],["国内可直连",""]],
+   reg:"手机号 / 邮箱 / 微信", phone:"国内手机号即可", pay:"免费为主，API 按量付费",
+   steps:["打开 chat.deepseek.com，点注册","用手机号收验证码，或用微信扫码 / 邮箱注册","登录后直接对话，无需绑卡"],
+   tip:"高峰期可能排队或限流，错峰使用更顺畅。"},
+  {cat:"chat", name:"Grok", en:"xAI", color:"#333333", domain:"grok.com", url:"https://grok.com",
+   desc:"马斯克 xAI 的助手，绑定 X（推特）实时信息，回答风格直接。用 X 账号就能登录。",
+   tags:[["免费版可用","free"],["SuperGrok 付费","paid"]],
+   reg:"X 账号 / 邮箱 / Google / Apple", phone:"不需要", pay:"Visa · Mastercard（官网或 App 内购）",
+   steps:["打开 grok.com，点 Sign in","用 X 账号或邮箱登录","免费版有次数限制，重度使用再考虑 SuperGrok"],
+   tip:"免费额度按时间窗口刷新，重问题留着额度用。"},
+  {cat:"chat", name:"Perplexity", en:"AI 搜索", color:"#20808d", domain:"perplexity.ai", url:"https://www.perplexity.ai",
+   desc:"带出处的 AI 搜索，回答会给出引用链接，查资料、核实信息比普通聊天机器人靠谱。",
+   tags:[["免费版可用","free"],["Pro $20/月","paid"]],
+   reg:"邮箱 / Google / Apple 账号", phone:"不需要", pay:"Visa · Mastercard",
+   steps:["打开 perplexity.ai 注册或直接登录","免费版即可搜索提问，回答自带来源链接","Pro 在 Settings → Subscription 里升级绑卡"],
+   tip:"点回答里的引用编号能跳到原文，核实信息时一定要看原文。"},
+
+  /* ---------- 图像创作 ---------- */
+  {cat:"image", name:"Midjourney", en:"文生图", color:"#5a5ad6", domain:"midjourney.com", url:"https://www.midjourney.com",
+   desc:"出图质量第一梯队的文生图工具，海报、插画、产品图常用。没有免费版，订阅制起步。",
+   tags:[["$10/月起","paid"],["无免费版",""]],
+   reg:"邮箱 / Google 账号（官网注册）", phone:"不需要", pay:"Visa · Mastercard",
+   steps:["打开 midjourney.com，点 Sign Up 用邮箱或 Google 注册","登录后进入订阅页，选 Basic（$10/月）起步","绑卡付款后，在官网 Create 页输入提示词即可出图"],
+   tip:"年付比月付便宜；先想好用途再订阅，自动续费记得在到期前取消。"},
+  {cat:"image", name:"Ideogram", en:"带字海报", color:"#e05d44", domain:"ideogram.ai", url:"https://ideogram.ai",
+   desc:"生成带文字的海报、Logo、贴纸特别强，图里的字不容易写错。有免费额度可先试。",
+   tags:[["有免费额度","free"],["付费版 $8/月起","paid"]],
+   reg:"Google 账号登录", phone:"不需要", pay:"Visa · Mastercard",
+   steps:["打开 ideogram.ai，用 Google 账号登录","免费额度每天刷新，先试出图效果","额度不够再升级 Plus，绑卡付款"],
+   tip:"提示词里把要出现的文字用引号括起来，出字准确率更高。"},
+  {cat:"image", name:"Leonardo", en:"游戏美术", color:"#7b4dff", domain:"leonardo.ai", url:"https://leonardo.ai",
+   desc:"偏游戏美术和素材生成，可控性强，每天有免费点数，适合做游戏、电商素材。",
+   tags:[["每日免费点数","free"],["付费版 $12/月起","paid"]],
+   reg:"邮箱 / Google / Apple 账号", phone:"不需要", pay:"Visa · Mastercard",
+   steps:["打开 leonardo.ai 注册账号","每天登录领取免费点数先试用","点数不够或要商用授权时再升级付费版"],
+   tip:"免费版生成图的商用权限有限，接商单前先看清授权条款。"},
+  {cat:"image", name:"即梦 AI", en:"字节 · 图像视频", color:"#fe3666", domain:"jimeng.jianying.com", url:"https://jimeng.jianying.com",
+   desc:"字节的国产创作平台，文生图、文生视频都有，中文提示词理解好，国内手机号注册即用。",
+   tags:[["有免费额度","free"],["国内可直连",""]],
+   reg:"手机号 / 抖音账号", phone:"国内手机号即可", pay:"会员走微信 / 支付宝",
+   steps:["打开即梦官网，用手机号或抖音账号登录","选「图片生成」输入中文提示词出图","免费积分用完可等刷新或开会员"],
+   tip:"和剪映同账号体系，做短视频素材可以一条龙。"},
+
+  /* ---------- 视频创作 ---------- */
+  {cat:"video", name:"Runway", en:"Gen 系列", color:"#222222", domain:"runwayml.com", url:"https://runwayml.com",
+   desc:"专业级 AI 视频生成与编辑，文生视频、图生视频、抠像、补帧都有，影视和广告圈常用。",
+   tags:[["有免费额度","free"],["付费版 $15/月起","paid"]],
+   reg:"邮箱 / Google 账号", phone:"不需要", pay:"Visa · Mastercard",
+   steps:["打开 runwayml.com 注册账号","免费计划先领额度试生成","在 Create 里选视频模型，输入提示词或上传首帧图"],
+   tip:"视频按秒烧额度，先用低清预览确认镜头，再生成高清省额度。"},
+  {cat:"video", name:"可灵 AI", en:"快手 · Kling", color:"#6c3df4", domain:"klingai.com", url:"https://klingai.com",
+   desc:"快手的视频生成模型，人物动作和长镜头表现好，国内版手机号注册、微信支付宝付款。",
+   tags:[["有免费额度","free"],["国内可直连",""]],
+   reg:"手机号 / 邮箱", phone:"国内手机号即可（国内版）", pay:"会员走微信 / 支付宝",
+   steps:["打开可灵官网或 App，用手机号注册","每日登录领免费灵感值试生成","选文生视频或图生视频，输入提示词生成"],
+   tip:"高峰期排队久，图生视频比纯文生更可控，建议先备好首帧图。"},
+  {cat:"video", name:"Luma Dream Machine", en:"文生视频", color:"#8a5a2b", domain:"lumalabs.ai", url:"https://lumalabs.ai",
+   desc:"镜头运动自然的文生视频工具，上手简单，适合做氛围镜头和产品动效。",
+   tags:[["有免费额度","free"],["付费版 $9.99/月起","paid"]],
+   reg:"Google 账号登录", phone:"不需要", pay:"Visa · Mastercard",
+   steps:["打开 lumalabs.ai 的 Dream Machine 入口","用 Google 账号登录，领免费额度","输入提示词或上传图片生成视频"],
+   tip:"提示词里写清镜头运动（如 slow push in），成片更像专业运镜。"},
+  {cat:"video", name:"Pika", en:"特效视频", color:"#d6407c", domain:"pika.art", url:"https://pika.art",
+   desc:"以各种一键特效出名（膨胀、融化、捏捏等），做趣味短视频和表情包视频很快。",
+   tags:[["有免费额度","free"],["付费版 $8/月起","paid"]],
+   reg:"邮箱 / Google / Discord 账号", phone:"不需要", pay:"Visa · Mastercard",
+   steps:["打开 pika.art 注册登录","上传一张图，选一个特效模板","生成后下载，免费版带水印，付费去水印"],
+   tip:"免费版适合试特效，正式发布再考虑付费去水印。"},
+  {cat:"video", name:"Sora", en:"OpenAI 视频", color:"#10a37f", domain:"sora.chatgpt.com", url:"https://sora.chatgpt.com",
+   desc:"OpenAI 的视频生成，随 ChatGPT 付费订阅使用，没有单独注册入口，先有 ChatGPT 账号。",
+   tags:[["需 ChatGPT 付费版","paid"]],
+   reg:"用 ChatGPT 账号登录", phone:"同 ChatGPT", pay:"随 ChatGPT Plus / Pro 订阅",
+   steps:["先注册并订阅 ChatGPT Plus（见 ChatGPT 卡片）","打开 sora.chatgpt.com 用同一账号登录","输入提示词生成视频，额度与订阅档位相关"],
+   tip:"不用单独再付一份钱，Plus 的额度和时长有限，重度使用要 Pro。"},
+
+  /* ---------- 音乐音频 ---------- */
+  {cat:"audio", name:"Suno", en:"AI 作曲", color:"#e07b2a", domain:"suno.com", url:"https://suno.com",
+   desc:"输入歌词和风格就能生成完整歌曲，人声、编曲都有。做短视频 BGM、整活歌曲最常用。",
+   tags:[["每日免费点数","free"],["Pro $10/月","paid"]],
+   reg:"邮箱 / Google / Discord / Microsoft 账号", phone:"不需要", pay:"Visa · Mastercard",
+   steps:["打开 suno.com 注册登录","免费点数每天刷新，先试生成","点 Create 输入歌词和风格，生成后下载"],
+   tip:"免费版歌曲不能商用；要发平台赚钱，先升级到带商用授权的版本。"},
+  {cat:"audio", name:"Udio", en:"AI 音乐", color:"#3f7fbf", domain:"udio.com", url:"https://www.udio.com",
+   desc:"音质和人声表现强的 AI 音乐生成，可延长、改编已有片段，和 Suno 是主要竞品。",
+   tags:[["有免费额度","free"],["付费版 $10/月起","paid"]],
+   reg:"邮箱 / Google 账号", phone:"不需要", pay:"Visa · Mastercard",
+   steps:["打开 udio.com 注册登录","用免费额度生成几首试音质","满意再升级，绑卡开通付费版"],
+   tip:"先用同一首提示词在 Suno 和 Udio 各生成一遍，对比后再决定订哪家。"},
+
+  /* ---------- 开发 API ---------- */
+  {cat:"api", name:"OpenAI API", en:"Platform", color:"#10a37f", domain:"platform.openai.com", url:"https://platform.openai.com",
+   desc:"给程序调用的 ChatGPT / 图像 / 语音接口，做机器人、插件、自动化都要用它。和 ChatGPT 订阅分开计费。",
+   tags:[["按量付费","paid"],["预充值 $5 起",""]],
+   reg:"邮箱 / Google / Microsoft 账号", phone:"首次可能要手机号验证", pay:"Visa · Mastercard（虚拟卡易被拒）",
+   steps:["打开 platform.openai.com，用 OpenAI 账号登录","左侧 Billing 里绑卡并预充值（最低 $5）","在 API Keys 页新建密钥，填进你的程序里调用"],
+   tip:"API 和 ChatGPT Plus 是两笔钱，订了 Plus 不等于有 API 额度；密钥别外泄、别传 GitHub。"},
+  {cat:"api", name:"Claude API", en:"Anthropic Console", color:"#c96442", domain:"console.anthropic.com", url:"https://console.anthropic.com",
+   desc:"Claude 的开发者接口，长文本和代码场景常用，控制台充值后按 token 用量扣费。",
+   tags:[["按量付费","paid"]],
+   reg:"邮箱 / Google 账号", phone:"可能需要验证", pay:"Visa · Mastercard",
+   steps:["打开 console.anthropic.com 注册","在 Billing 里绑卡充值","创建 API Key，在代码或工具里填入使用"],
+   tip:"新账号有时有少量试用额度，先跑通再充值。"},
+  {cat:"api", name:"Google AI Studio", en:"Gemini API", color:"#1a73e8", domain:"aistudio.google.com", url:"https://aistudio.google.com",
+   desc:"拿 Gemini API 密钥最方便的入口，免费额度给得大方，有 Google 账号就能领 Key，适合练手和轻量项目。",
+   tags:[["有免费额度","free"],["按量付费可选","paid"]],
+   reg:"Google 账号直接登录", phone:"不需要", pay:"免费层不用卡，付费层绑 Google Cloud 账单",
+   steps:["打开 aistudio.google.com 用 Google 账号登录","点 Get API Key 创建密钥","把密钥填进程序，先用免费额度跑通"],
+   tip:"免费层的请求会用于改进产品，别拿敏感数据测试。"},
+  {cat:"api", name:"Hugging Face", en:"开源模型库", color:"#b8860b", domain:"huggingface.co", url:"https://huggingface.co",
+   desc:"全球最大的开源模型和数据集仓库，下载模型、在线试跑、部署小应用都从这里开始。",
+   tags:[["免费为主","free"],["Pro $9/月可选","paid"]],
+   reg:"邮箱注册", phone:"不需要", pay:"免费不用卡，Pro 走卡付款",
+   steps:["打开 huggingface.co 点 Sign Up 邮箱注册","搜模型名进详情页，可在线试跑或下载","需要调用时在 Settings 里生成 Access Token"],
+   tip:"下载大模型先看文件大小和显存要求，别下完发现跑不动。"},
+  {cat:"api", name:"Replicate", en:"模型云调用", color:"#444444", domain:"replicate.com", url:"https://replicate.com",
+   desc:"不用自己买显卡，按次调用各种开源图像、视频、语音模型，适合快速试模型效果。",
+   tags:[["按次付费","paid"],["部分模型可免费试","free"]],
+   reg:"GitHub / Google / 邮箱账号", phone:"不需要", pay:"Visa · Mastercard",
+   steps:["打开 replicate.com 注册登录","在 Explore 里找模型，点进去先看示例","绑卡后拿 API Token，按调用次数付费"],
+   tip:"每个模型单价不同，调用前看清计费方式，避免批量跑出大账单。"},
+
+  /* ---------- 办公编程 ---------- */
+  {cat:"work", name:"Cursor", en:"AI 编程", color:"#333333", domain:"cursor.com", url:"https://cursor.com",
+   desc:"AI 代码编辑器，写代码、改 bug、做小项目效率高，新手做网站和 App 后端常用。",
+   tags:[["有免费额度","free"],["Pro $20/月","paid"]],
+   reg:"邮箱 / Google / GitHub 账号", phone:"不需要", pay:"Visa · Mastercard",
+   steps:["打开 cursor.com 下载安装编辑器","打开软件用邮箱或 GitHub 账号登录","免费额度先试，写项目不够再升 Pro"],
+   tip:"先拿小项目练手，确认顺手再订阅，别一上来就年付。"},
+  {cat:"work", name:"Notion AI", en:"笔记办公", color:"#555555", domain:"notion.com", url:"https://www.notion.com",
+   desc:"在笔记里直接用 AI 写稿、总结、翻译，适合整理资料和写文档。AI 是 Notion 的付费附加项。",
+   tags:[["Notion 免费版可用","free"],["AI 附加 $10/月","paid"]],
+   reg:"邮箱 / Google / Apple 账号", phone:"不需要", pay:"Visa · Mastercard",
+   steps:["打开 notion.com 注册免费账号","在页面里按空格或选中文字唤起 AI","要全量 AI 功能时升级到带 AI 的套餐"],
+   tip:"先用免费版把笔记习惯养起来，AI 是锦上添花不是必需。"},
+  {cat:"work", name:"Gamma", en:"AI 做 PPT", color:"#7a4fd0", domain:"gamma.app", url:"https://gamma.app",
+   desc:"输入一句话生成整套 PPT / 文档 / 网页，排版自动完成，适合快速出方案和汇报。",
+   tags:[["有免费点数","free"],["Plus $10/月","paid"]],
+   reg:"邮箱 / Google 账号", phone:"不需要", pay:"Visa · Mastercard · 部分地区支持 PayPal",
+   steps:["打开 gamma.app 注册登录","选「生成」输入主题，AI 出整套页面","免费点数用完再考虑升级导出无水印版"],
+   tip:"生成后一定要人工改数据和错字，AI 编的数字不能直接拿去汇报。"},
+  {cat:"work", name:"免费 PDF 工具", en:"合并 / 拆分 / 压缩", color:"#a03a24", domain:"blog.iorzn.com", url:"https://blog.iorzn.com/posts/blog-post-20261124-pdf-tools.html",
+   desc:"合并、拆分、压缩 PDF，网页版打开就能用，不用下载软件。Stirling PDF、iLovePDF、PDF24 Tools、Smallpdf 四个免费工具怎么选，看这篇。",
+   tags:[["免费使用","free"],["网页版不用装",""]],
+   reg:"Stirling 需注册 / PDF24 不用注册", phone:"不需要", pay:"免费为主",
+   steps:["打开文章，按需求挑一个工具","Stirling 功能最全，iLovePDF 最顺手，PDF24 不用注册","有隐私内容的 PDF 别传不熟悉的网站"],
+   tip:"PDF 里有身份证、合同、银行单据时，优先用自己电脑上的软件处理。"},
+  /* ---------- eSIM 注册 ---------- */
+  {cat:"esim", name:"DITO", en:"菲律宾", color:"#6c3fd4", domain:"dito.ph", url:"https://dito.ph/sim-registration",
+   desc:"菲律宾本地运营商，+63 真实号码，能打电话、收短信、上网，注册海外账号验证能用。按菲律宾法律要在 App 里实名，需政府身份证件。",
+   tags:[["+63 真实号码","free"],["能收短信","free"]],
+   reg:"DITO App / 官网 eSHOP 购买", phone:"菲律宾 +63 号码", pay:"App 内购买预付费套餐",
+   steps:["打开 dito.ph/sim-registration 或下载 DITO App","购买 eSIM，扫码安装到手机","在 App 内按菲律宾法律完成实名注册（需政府身份证件）"],
+   tip:"DITO 是完整本地卡功能（通话+短信+流量），适合需要菲律宾号码收验证码的场景；实名要政府身份证件，没有就办不了。"},
+  {cat:"esim", name:"Eskimo", en:"旅行流量", color:"#0f766e", domain:"eskimo.travel", url:"https://www.eskimo.travel",
+   desc:"旅行流量 eSIM，邮箱注册就能买，App 内直接安装不用扫码。纯流量卡，没有号码不能收短信，适合出国上网用。",
+   tags:[["纯流量",""],["新用户送 500MB","free"]],
+   reg:"邮箱 / 社交账号 / 手机号注册", phone:"无号码，不能收短信", pay:"1GB 约 $4.50 起",
+   steps:["打开 eskimo.travel，用邮箱或手机号注册","选目的地买套餐，新用户送 500MB 全球流量试用","在 App 内直接安装，不用扫码"],
+   tip:"纯流量卡，没有号码，收不了短信验证码，别指望它注册账号；流量永不过期是它的优点。"},
+  {cat:"esim", name:"Lebara", en:"英国", color:"#d9480f", domain:"lebara.co.uk", url:"https://www.lebara.co.uk",
+   desc:"英国本地运营商，+44 真实号码，能打电话、收短信、上网，支持 VoLTE 和 Wi-Fi Calling。注册海外账号验证能用。",
+   tags:[["+44 真实号码","free"],["5GB £5/月起",""]],
+   reg:"官网在线购买 SIM-only 套餐", phone:"英国 +44 号码", pay:"5GB £5/月起",
+   steps:["打开 lebara.co.uk，选 SIM-only 套餐下单（邮箱+付款）","eSIM 目前仅限 iPhone Air / Duo 机型，扫码激活","套餐是 30 天滚动，无合约"],
+   tip:"eSIM 目前只支持 iPhone Air / Duo 这类新机型，老 iPhone 用不了它的 eSIM；另有独立旅行 eSIM 产品在 travel.lebara.com。"},
+  {cat:"esim", name:"Cellfie", en:"格鲁吉亚", color:"#1971c2", domain:"cellfie.ge", url:"https://cellfie.ge/en/esim",
+   desc:"格鲁吉亚本地运营商，+995 真实号码，通话短信上网和实体卡一样。eSIM 新号只要 1₾，24 小时可办。",
+   tags:[["+995 真实号码","free"],["新号 1₾","free"]],
+   reg:"官网 / MyCellfie App 在线买号", phone:"格鲁吉亚 +995 号码", pay:"eSIM 新号 1₾（约 ¥2.7）",
+   steps:["打开 cellfie.ge/en/esim 或下载 MyCellfie App","在线买号，扫码激活，24 小时可办","号码功能与实体卡完全相同"],
+   tip:"注意：本站实测 Cellfie 在当地无信号，下单前先确认覆盖，别白买。"},
+  {cat:"esim", name:"Airalo", en:"旅行流量", color:"#e03131", domain:"airalo.com", url:"https://www.airalo.com",
+   desc:"最大的旅行 eSIM 商店，覆盖 200+ 国家和地区，邮箱注册就能买，扫码或 App 内安装。绝大多数套餐纯流量。",
+   tags:[["200+ 国家",""],["$4.50 起",""]],
+   reg:"邮箱注册", phone:"基本无号码（纯流量）", pay:"1GB/7 天 $4.50 起",
+   steps:["打开 airalo.com，用邮箱注册","选目的地买套餐，扫码或在 App 内直接安装","到目的地后切换到 Airalo eSIM 上网"],
+   tip:"绝大多数套餐纯流量、没有号码，收不了短信；只有 Discover Global 全球套餐部分包含通话短信，下单时看清套餐说明。"},
+  {cat:"esim", name:"Nomad", en:"旅行流量", color:"#2f9e44", domain:"getnomad.app", url:"https://www.getnomad.app",
+   desc:"旅行 eSIM，邮箱注册，亚洲多国套餐一次安装、跨国自动切换网络，支持热点分享。纯流量为主。",
+   tags:[["跨国自动切换",""],["日本 1GB $5 起",""]],
+   reg:"邮箱注册", phone:"基本无号码（纯流量）", pay:"日本 1GB/7 天约 $5 起",
+   steps:["打开 getnomad.app，用邮箱注册","选目的地买套餐，扫码安装","跨国时自动切换当地网络，可开热点分享"],
+   tip:"纯流量为主，官方说部分套餐包含当地号码，下单时看套餐详情再确认。"},
+  {cat:"esim", name:"Holafly", en:"不限量流量", color:"#f76707", domain:"esim.holafly.com", url:"https://esim.holafly.com",
+   desc:"旅行 eSIM，主打不限量流量，不用先注册账号，邮箱结账后二维码发到邮箱，扫码安装。标准套餐纯流量。",
+   tags:[["不限量流量",""],["$7.90/天起",""]],
+   reg:"邮箱结账购买（无需事先注册）", phone:"标准套餐无号码", pay:"不限量约 $7.90/天起",
+   steps:["打开 esim.holafly.com，选目的地和天数","邮箱结账，不用先注册账号，二维码发到邮箱","扫码安装，到目的地后启用"],
+   tip:"标准套餐纯流量不能打电话收短信；2025-11-04 后买的 Unlimited 月付套餐附带美/英/加号码，仅可接收短信。"},
+  {cat:"esim", name:"Ubigi", en:"旅行流量", color:"#0b7285", domain:"ubigi.com", url:"https://www.ubigi.com",
+   desc:"旅行 eSIM，App 或官网注册账号，选目的地买套餐。官方明确纯流量卡，无短信和语音，只能用 WhatsApp 这类 App 通话。",
+   tags:[["纯流量",""],["日本 1GB $3.50 起",""]],
+   reg:"App 或官网注册账号", phone:"无号码，无短信语音", pay:"日本 1GB/3 天 $3.50 起",
+   steps:["打开 ubigi.com 或下载 App 注册账号","选目的地买套餐（商城 cellularData.ubigi.com）","App 内安装或扫码激活"],
+   tip:"官方明确说明是纯流量卡，没有短信和语音功能，别拿它收验证码。"},
+  {cat:"esim", name:"9eSIM", en:"写卡硬件", color:"#5f3dc4", domain:"9esim.com", url:"https://www.9esim.com",
+   desc:"可擦写空白 eSIM 卡（小白卡），本身不卖套餐。用 9eSIM App 或 EasyEUICC 等开源工具把任意运营商套餐写入卡片，一张卡存多个套餐。",
+   tags:[["一张卡存多个套餐",""],["V0 $15 起",""]],
+   reg:"官网下单买实体卡", phone:"取决于写入的套餐", pay:"V0 $15，V3 $24",
+   steps:["打开 9esim.com/en/shop 下单买卡（邮箱结账）","收到卡后用 9eSIM App 或 EasyEUICC 写入套餐","在手机设置里安装、切换已写入的套餐"],
+   tip:"9eSIM 是硬件不是运营商，卡本身没有号码；短信能力完全取决于你写入的套餐（可写入 DITO / Lebara 等任意套餐）。站长博客有实测文章。"},
+  /* ---------- 免费节点 ---------- */
+  {cat:"nodes", name:"每日免费节点", en:"每日更新", color:"#0ca678", domain:"iorzn.com", url:"https://example.com/nodes.txt",
+   desc:"每天自动爬公开免费节点，去重、测端口后打包成订阅，一键导入客户端。免费节点不稳定，速度看运气，别拿它登录重要账号。",
+   tags:[["每日更新","free"],["订阅链接",""]],
+   reg:"复制订阅链接导入客户端", phone:"不需要", pay:"免费",
+   steps:["复制订阅地址 https://example.com/nodes.txt","在 V2RayNG / Clash / Stash 里添加订阅，粘贴地址","更新订阅后选延迟低的节点用"],
+   tip:"节点来自公开免费源，来路不明，别用它们登录重要账号；每天 08:00 自动更新，节点失效就等第二天。"}
+];
+
+var CATS = {chat:"对话助手", image:"图像创作", video:"视频创作", audio:"音乐音频", api:"开发 API", work:"办公编程", esim:"eSIM 注册", nodes:"免费节点"};
+var list = document.getElementById("list");
+var emptyEl = document.getElementById("empty");
+var countEl = document.getElementById("count");
+var curCat = "all", query = "";
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+var ICON_FREE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5"/></svg>';
+var ICON_PAID = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M17 6.5c-.8-1-2.6-1.5-5-1.5-2.8 0-4.5 1.3-4.5 3.2 0 4.4 9.7 2.4 9.7 6.6 0 1.9-2 3.2-5.2 3.2-2.4 0-4.4-.7-5.3-1.8"/></svg>';
+var ICON_TAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12l-8 8-9-9V4h7z"/><circle cx="7.5" cy="7.5" r="1" fill="currentColor"/></svg>';
+function tagIcon(cls){ return cls === "free" ? ICON_FREE : (cls === "paid" ? ICON_PAID : ICON_TAG); }
+
+function cardHTML(t, idx){
+  var tags = t.tags.map(function(x){return '<span class="tag '+x[1]+'">'+tagIcon(x[1])+esc(x[0])+'</span>';}).join("");
+  var steps = t.steps.map(function(s){return "<li>"+esc(s)+"</li>";}).join("");
+  return '<article class="card" data-name="'+esc((t.name+" "+t.en+" "+t.desc).toLowerCase())+'">'
+    + '<div class="card-head"><div class="avatar" style="background:'+t.color+'">'+esc(t.name.charAt(0))+'</div>'
+    + '<div><h3><a href="'+t.url+'" target="_blank" rel="noopener">'+esc(t.name)+'</a></h3>'
+    + '<div class="domain">'+esc(t.en)+' · '+esc(t.domain)+'</div></div></div>'
+    + '<p class="desc">'+esc(t.desc)+'</p>'
+    + '<div class="tags">'+tags+'</div>'
+    + '<dl class="rows" id="rows-'+idx+'">'
+    + '<div><dt>注册方式</dt><dd>'+esc(t.reg)+'</dd></div>'
+    + '<div><dt>手机号</dt><dd>'+esc(t.phone)+'</dd></div>'
+    + '<div><dt>付款</dt><dd>'+esc(t.pay)+'</dd></div>'
+    + '</dl>'
+    + '<div class="actions"><a class="btn btn-go" href="'+t.url+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:6px"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>打开官网</a>'
+    + '<button class="btn btn-more" type="button" data-rows="'+idx+'" aria-expanded="false" style="display:none">更多</button>'
+    + '<button class="btn btn-step" type="button" data-step="'+idx+'" aria-expanded="false">申请步骤</button></div>'
+    + '<div class="howto" id="howto-'+idx+'"><ol>'+steps+'</ol><p class="tip">提示：'+esc(t.tip)+'</p></div>'
+    + '</article>';
+}
+
+function render(){
+  var html = "", lastCat = "", shown = 0, gridOpen = false;
+  TOOLS.forEach(function(t, i){
+    if(curCat !== "all" && t.cat !== curCat) return;
+    if(query && (t.name+" "+t.en+" "+t.desc+" "+t.domain+" "+CATS[t.cat]).toLowerCase().indexOf(query) === -1) return;
+    if(t.cat !== lastCat){ if(gridOpen) html += '</div>'; html += '<h2 class="sec-title" id="cat-'+t.cat+'">'+CATS[t.cat]+'</h2><div class="grid">'; gridOpen = true; lastCat = t.cat; }
+    html += cardHTML(t, i); shown++;
+  });
+  if(gridOpen) html += '</div>';
+  list.innerHTML = html;
+  emptyEl.classList.toggle("show", shown === 0);
+  countEl.textContent = shown ? ("当前显示 " + shown + " 个工具" + (query ? " · 按回车或点「搜索」跳到结果 ↓" : "")) : "";
+  var btns = list.querySelectorAll("[data-step]");
+  for(var k=0;k<btns.length;k++){
+    btns[k].addEventListener("click", function(){
+      var box = document.getElementById("howto-" + this.getAttribute("data-step"));
+      var open = box.classList.toggle("open");
+      this.setAttribute("aria-expanded", open ? "true" : "false");
+      this.textContent = open ? "收起步骤" : "申请步骤";
+    });
+  }
+  var rbtns = list.querySelectorAll("[data-rows]");
+  for(var k=0;k<rbtns.length;k++){
+    rbtns[k].addEventListener("click", function(){
+      var card = this.closest(".card");
+      var compact = card.classList.toggle("compact");
+      this.textContent = compact ? "更多" : "收起";
+    });
+  }
+  /* 缩成 Sora 那么大：以 Sora 卡片高度为准，超出的折叠，点“更多”展开 */
+  var soraLink = list.querySelector('a[href*="sora.chatgpt.com"]');
+  var stdH = 300;
+  if(soraLink){
+    var soraCard = soraLink.closest(".card");
+    if(soraCard) stdH = soraCard.offsetHeight - 50;
+  }
+  var cards = list.querySelectorAll(".card");
+  for(var i=0;i<cards.length;i++){
+    var moreBtn = cards[i].querySelector("[data-rows]");
+    if(!moreBtn) continue;
+    if(cards[i].offsetHeight > stdH){
+      cards[i].classList.add("compact");
+      moreBtn.style.display = "";
+    } else {
+      moreBtn.style.display = "none";
+    }
+  }
+  /* 全部固定一个高度：以当前最高的卡片为准，统一所有卡片最小高度 */
+  var allCards = list.querySelectorAll(".card");
+  var maxH = 0, j;
+  for(j=0;j<allCards.length;j++){ if(allCards[j].offsetHeight > maxH) maxH = allCards[j].offsetHeight; }
+  for(j=0;j<allCards.length;j++){ allCards[j].style.minHeight = maxH + "px"; }
+  if(!window.__navSyncH){
+    window.__navSyncH = true;
+    var __navRT;
+    window.addEventListener("resize", function(){
+      clearTimeout(__navRT);
+      __navRT = setTimeout(function(){
+        var cs = list.querySelectorAll(".card");
+        var mh = 0, m;
+        for(m=0;m<cs.length;m++){ cs[m].style.minHeight = ""; }
+        for(m=0;m<cs.length;m++){ if(cs[m].offsetHeight > mh) mh = cs[m].offsetHeight; }
+        for(m=0;m<cs.length;m++){ cs[m].style.minHeight = mh + "px"; }
+      }, 150);
+    });
+  }
+}
+
+/* —— 统一跳转：按吸顶搜索栏的实际高度留位，滚到目标时标题不会被搜索栏挡住 —— */
+var toolbarEl = document.getElementById("toolbar");
+var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function scrollToEl(el){
+  if(!el) return;
+  var offset = 12;
+  if(toolbarEl){
+    var th = toolbarEl.getBoundingClientRect().height;
+    if(th > 0 && th < 420) offset += th;
+  }
+  var y = window.pageYOffset + el.getBoundingClientRect().top - offset;
+  if(y < 0) y = 0;
+  window.scrollTo({top:y, behavior: reduceMotion ? "auto" : "smooth"});
+}
+function jumpToResults(){
+  scrollToEl(list.querySelector(".sec-title") || list);
+}
+
+/* 搜索框：输入时实时筛选；按回车或点「搜索」按钮，直接跳到结果列表 */
+var searchEl = document.getElementById("search");
+/* 搜索词记录：记下访客在搜什么，爬虫按热门词多爬这类内容（只记词，不记 IP） */
+var _lastLoggedQ = "", _logTimer = null;
+function logSearch(q){
+  q = (q || "").trim().toLowerCase();
+  if(q.length < 2 || q === _lastLoggedQ) return;
+  _lastLoggedQ = q;
+  try{ fetch("/api/search-log", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({q:q}), keepalive:true}); }catch(e){}
+}
+function logSearchSoon(q){
+  if(_logTimer) clearTimeout(_logTimer);
+  _logTimer = setTimeout(function(){ logSearch(q); }, 1500);
+}
+searchEl.addEventListener("input", function(){
+  query = this.value.trim().toLowerCase(); render(); logSearchSoon(this.value);
+});
+searchEl.addEventListener("keydown", function(e){
+  if(e.key === "Enter"){ e.preventDefault(); logSearch(this.value); jumpToResults(); this.blur(); }
+});
+document.getElementById("searchGo").addEventListener("click", function(){
+  query = searchEl.value.trim().toLowerCase(); render(); logSearch(searchEl.value); jumpToResults(); searchEl.blur();
+});
+
+/* 白色分类按钮：筛选后直接跳到该分类的标题位置，不再是点了没动静 */
+document.getElementById("cats").addEventListener("click", function(e){
+  var b = e.target.closest(".cat"); if(!b) return;
+  curCat = b.getAttribute("data-cat");
+  var all = this.querySelectorAll(".cat");
+  for(var i=0;i<all.length;i++) all[i].setAttribute("aria-pressed", all[i]===b ? "true" : "false");
+  render();
+  var target = curCat === "all" ? (list.querySelector(".sec-title") || list)
+                                : (document.getElementById("cat-" + curCat) || list);
+  scrollToEl(target);
+});
+render();
+
+/* 页内跳转按钮（含顶部白色描边按钮）：用 JS 按搜索栏高度计算位置平滑滚动，
+   不只依赖浏览器默认的 # 锚点跳转，保证点了一定跳到对应位置 */
+var anchorLinks = document.querySelectorAll('a[href^="#"]');
+for(var a=0;a<anchorLinks.length;a++){
+  anchorLinks[a].addEventListener("click", function(e){
+    var id = this.getAttribute("href");
+    if(!id || id === "#") return;
+    var target = document.querySelector(id);
+    if(!target) return;
+    e.preventDefault();
+    scrollToEl(target);
+    if(history && history.replaceState){ try{ history.replaceState(null,"",id); }catch(err){} }
+  });
+}
+
+/* Muse 邀请码：一键复制 */
+var copyBtns = document.querySelectorAll(".invite-copy");
+for(var c=0;c<copyBtns.length;c++){
+  copyBtns[c].addEventListener("click", function(){
+    var btn = this;
+    var code = btn.getAttribute("data-copy") || "";
+    function done(){
+      var old = btn.textContent;
+      btn.textContent = "已复制 ✓";
+      btn.classList.add("copied");
+      setTimeout(function(){ btn.textContent = old; btn.classList.remove("copied"); }, 1600);
+    }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = code; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); }catch(err){}
+      document.body.removeChild(ta); done();
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(code).then(done).catch(fallback);
+    } else { fallback(); }
+  });
+}
+</script>
+<script src="/ui/iorzn-ui.js?v=20261213c" data-site="fuli" data-bar="1" data-bar-static="1" data-reveal=".card,.flow,.invite-box,.deal,.meta-bind,.nocard,#dealsList article,.pay-card" data-glow=".card,.deal,#dealsList article" defer></script>
+</body>
+</html>
